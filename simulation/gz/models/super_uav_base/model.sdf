@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version='1.9'>
+  <model name='super_uav_base'>
+    <pose>0 0 0.14 0 0 0</pose>
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <mass>1.345</mass>
+        <inertia>
+          <ixx>0.0049</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0049</iyy>
+          <iyz>0</iyz>
+          <izz>0.0090</izz>
+        </inertia>
+      </inertial>
+      <gravity>true</gravity>
+      <velocity_decay />
+      <visual name="base_link_visual">
+        <pose>0 0 0.014 0 0 3.141592654</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/NXP-HGD-CF.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="motor_base_0">
+        <pose>0.099 -0.099 0.018 0 0 -0.45</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Base.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="motor_base_1">
+        <pose>-0.099 0.099 0.018 0 0 -0.45</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Base.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="motor_base_2">
+        <pose>0.099 0.099 0.018 0 0 -0.45</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Base.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="motor_base_3">
+        <pose>-0.099 -0.099 0.018 0 0 -0.45</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Base.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_link_collision_0">
+        <pose>0 0 0.004 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.201 0.201 0.030</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="base_link_collision_1">
+        <pose>0 -0.056 -0.070 -0.35 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.009 0.120</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="base_link_collision_2">
+        <pose>0 0.056 -0.070 0.35 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.009 0.009 0.120</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="base_link_collision_3">
+        <pose>0 -0.075 -0.125 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.142 0.009 0.009</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="base_link_collision_4">
+        <pose>0 0.075 -0.125 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.142 0.009 0.009</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode>
+              <min_depth>0.001</min_depth>
+              <max_vel>0</max_vel>
+            </ode>
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <sensor name="air_pressure_sensor" type="air_pressure">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <air_pressure>
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <magnetometer>
+          <x><noise type="gaussian"><stddev>0.0001</stddev></noise></x>
+          <y><noise type="gaussian"><stddev>0.0001</stddev></noise></y>
+          <z><noise type="gaussian"><stddev>0.0001</stddev></noise></z>
+        </magnetometer>
+      </sensor>
+      <sensor name="imu_sensor" type="imu">
+        <gz_frame_id>base_link</gz_frame_id>
+        <topic>/super_uav/imu</topic>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0.0</mean><stddev>0.0008726646</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0.0</mean><stddev>0.0008726646</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0.0</mean><stddev>0.0008726646</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0.0</mean><stddev>0.00637</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0.0</mean><stddev>0.00637</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0.0</mean><stddev>0.00686</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </link>
+
+    <link name="rotor_0">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>0.099 -0.099 0.035 0 0 0</pose>
+      <inertial>
+        <mass>0.0075</mass>
+        <inertia>
+          <ixx>1.2e-07</ixx>
+          <iyy>8.5e-06</iyy>
+          <izz>8.6e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_0_visual">
+        <pose>-0.0125 -0.0833 -0.009 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.481 0.481 0.481</scale>
+            <uri>model://super_uav_base/meshes/1345_prop_ccw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+      <visual name="rotor_0_visual_motor_bell">
+        <pose>0 0 -0.018 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Bell.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="rotor_0_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.159 0.010 0.001</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <link name="rotor_1">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>-0.099 0.099 0.035 0 0 0</pose>
+      <inertial>
+        <mass>0.0075</mass>
+        <inertia>
+          <ixx>1.2e-07</ixx>
+          <iyy>8.5e-06</iyy>
+          <izz>8.6e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_1_visual">
+        <pose>-0.0125 -0.0833 -0.009 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.481 0.481 0.481</scale>
+            <uri>model://super_uav_base/meshes/1345_prop_ccw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+      <visual name="rotor_1_visual_motor_bell">
+        <pose>0 0 -0.018 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Bell.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="rotor_1_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.159 0.010 0.001</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <link name="rotor_2">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>0.099 0.099 0.035 0 0 0</pose>
+      <inertial>
+        <mass>0.0075</mass>
+        <inertia>
+          <ixx>1.2e-07</ixx>
+          <iyy>8.5e-06</iyy>
+          <izz>8.6e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_2_visual">
+        <pose>-0.0125 -0.0833 -0.009 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.481 0.481 0.481</scale>
+            <uri>model://super_uav_base/meshes/1345_prop_cw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+      <visual name="rotor_2_visual_motor_bell">
+        <pose>0 0 -0.018 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Bell.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="rotor_2_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.159 0.010 0.001</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <link name="rotor_3">
+      <gravity>true</gravity>
+      <self_collide>false</self_collide>
+      <velocity_decay />
+      <pose>-0.099 -0.099 0.035 0 0 0</pose>
+      <inertial>
+        <mass>0.0075</mass>
+        <inertia>
+          <ixx>1.2e-07</ixx>
+          <iyy>8.5e-06</iyy>
+          <izz>8.6e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name="rotor_3_visual">
+        <pose>-0.0125 -0.0833 -0.009 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.481 0.481 0.481</scale>
+            <uri>model://super_uav_base/meshes/1345_prop_cw.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+      <visual name="rotor_3_visual_motor_bell">
+        <pose>0 0 -0.018 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>0.569 0.569 0.569</scale>
+            <uri>model://super_uav_base/meshes/5010Bell.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="rotor_3_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.159 0.010 0.001</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+  </model>
+</sdf>

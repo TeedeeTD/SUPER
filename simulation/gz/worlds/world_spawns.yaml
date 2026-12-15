@@ -1,0 +1,129 @@
+F1_maze_s08_braid50_kr:
+- -6.25
+- -8.75
+F1_maze_s08_braid50_rb:
+- -1.25
+- 3.75
+F1_maze_s08_perfect_kr:
+- -1.25
+- -1.25
+F1_maze_s08_perfect_rb:
+- 8.75
+- -3.75
+F1_maze_s14_braid50_kr:
+- -3.75
+- 13.75
+F1_maze_s14_braid50_rb:
+- -16.25
+- 8.75
+F1_maze_s14_perfect_kr:
+- 16.25
+- -11.25
+F1_maze_s14_perfect_rb:
+- 11.25
+- -3.75
+F2_office_f30x20_r08_d1:
+- 9.925
+- 2.175
+F2_office_f30x20_r08_d2:
+- -0.825
+- -8.475
+F2_office_f30x20_r20_d1:
+- -11.325
+- 3.175
+F2_office_f30x20_r20_d2:
+- -11.175
+- -2.475
+F2_office_f50x30_r08_d1:
+- -16.375
+- -7.225
+F2_office_f50x30_r08_d2:
+- 11.025
+- -3.825
+F2_office_f50x30_r20_d1:
+- -11.725
+- 12.575
+F2_office_f50x30_r20_d2:
+- 11.175
+- 5.475
+F3_aisles_h30x20_a150_x1:
+- 7.725
+- 5.475
+F3_aisles_h30x20_a150_x3:
+- -7.525
+- 2.175
+F3_aisles_h30x20_a300_x1:
+- 7.425
+- -6.525
+F3_aisles_h30x20_a300_x3:
+- 12.625
+- 8.625
+F3_aisles_h60x40_a300_x1:
+- 23.675
+- -7.175
+F4_forest_s40_d003:
+- 18.575
+- -8.175
+F4_forest_s80_d001:
+- 11.175
+- -12.775
+F4_forest_s80_d003:
+- -25.975
+- -25.125
+F5_urban_w06_b15:
+- 9.625
+- 14.475
+LS1_gargantua:
+- -1.45
+- -0.45
+MO1_office_strip_moving:
+- -11.0
+- 0.0
+MO2_warehouse_moving:
+- -26.5
+- -13.0
+P1_racetrack_office:
+- 0.0
+- -8.8
+P2_lobby_wing:
+- -12.0
+- 0.0
+RP1_aces3_austin:
+- 0.0
+- 0.0
+RP2_industrial_warehouse:
+- -26.5
+- -13.0
+RP3_santa_maria_del_mar:
+- 46.25
+- 67.25
+SC1_square_loop:
+- 0.0
+- -13.5
+SC2a_narrow_passage_1m2:
+- -10.5
+- 0.0
+SC2b_narrow_passage_2m0:
+- -10.5
+- 0.0
+SC3_dead_end_comb:
+- -17.0
+- 0.0
+SC4_office_strip:
+- -11.0
+- 0.0
+SC5_nested_pockets:
+- 0.0
+- 0.0
+SC6_open_hall:
+- 0.0
+- 0.0
+SC7a_clutter_field_low:
+- 0.0
+- 0.0
+SC7b_clutter_field_high:
+- 0.0
+- 0.0
+SC8_zigzag:
+- -13.5
+- -8.4

@@ -1,0 +1,3 @@
+prepend-non-duplicate;GZ_SIM_RESOURCE_PATH;@SUPER_GZ_ROOT@/models
+prepend-non-duplicate;GZ_SIM_RESOURCE_PATH;@SUPER_GZ_ROOT@/worlds
+set-if-unset;GZ_SIM_SERVER_CONFIG_PATH;@SUPER_GZ_ROOT@/server.config

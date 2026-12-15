@@ -40,7 +40,6 @@ namespace ros_interface {
                                           .best_effort()
                                           .keep_last(100)
                                           .durability_volatile());
-            clock_pub_ = nh_->create_publisher<rosgraph_msgs::msg::Clock>("/clock", 1);
 
             /*=============================FOR Planner========================================*/
             goal_pub_ = nh_->create_publisher<visualization_msgs::msg::MarkerArray>("visualization/goal", qos);
@@ -96,12 +95,15 @@ namespace ros_interface {
         }
 
         void getSimTime(int32_t &sec, uint32_t &nsec) override {
-            auto now = nh_->get_clock()->now();
-            sec = static_cast<int32_t>(now.seconds());
-            nsec = now.nanoseconds() - static_cast<uint32_t>(sec) * 1e9;
+            const int64_t total_ns = nh_->get_clock()->now().nanoseconds();
+            sec = static_cast<int32_t>(total_ns / 1000000000LL);
+            nsec = static_cast<uint32_t>(total_ns % 1000000000LL);
         }
 
         void setSimTime(const double &seconds) override {
+            if (!clock_pub_) {
+                clock_pub_ = nh_->create_publisher<rosgraph_msgs::msg::Clock>("/clock", 1);
+            }
             auto msg = rosgraph_msgs::msg::Clock();
             msg.clock.sec = static_cast<int32_t>(seconds);
             msg.clock.nanosec = static_cast<uint32_t>((seconds - msg.clock.sec) * 1e9);

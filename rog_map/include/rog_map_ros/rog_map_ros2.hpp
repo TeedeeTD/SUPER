@@ -343,7 +343,9 @@ namespace rog_map {
                 if (cfg_.viz_time_rate > 0) {
                     const int cbk_dt_ms = static_cast<int>(1.0 / cfg_.viz_time_rate * 1000);
                     vm_.viz_reen_cbk_group = nh_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
-                    vm_.viz_timer = nh_->create_wall_timer(
+                    vm_.viz_timer = rclcpp::create_timer(
+                        nh_,
+                        nh_->get_clock(),
                         std::chrono::milliseconds(cbk_dt_ms),
                         std::bind(&ROGMapROS::vizCallback, this),
                         vm_.viz_reen_cbk_group
@@ -364,7 +366,9 @@ namespace rog_map {
                 rc_.cloud_sub = nh_->create_subscription<sensor_msgs::msg::PointCloud2>(
                     cfg_.cloud_topic, qos, std::bind(&ROGMapROS::cloudCallback, this, std::placeholders::_1), so);
                 rc_.update_cbk_group = nh_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
-                rc_.update_timer = nh_->create_wall_timer(
+                rc_.update_timer = rclcpp::create_timer(
+                    nh_,
+                    nh_->get_clock(),
                     std::chrono::milliseconds(1), // 0.001秒，即1毫秒
                     std::bind(&ROGMapROS::updateCallback, this),
                     rc_.update_cbk_group
@@ -391,7 +395,7 @@ namespace rog_map {
             //Publish Bounding box
             int id = 0;
             visualization_msgs::msg::Marker line_strip;
-            line_strip.header.stamp = rclcpp::Time(stamp);
+            line_strip.header.stamp = rclcpp::Time(static_cast<int64_t>(stamp * 1e9));
             line_strip.header.frame_id = "world";
             line_strip.action = visualization_msgs::msg::Marker::ADD;
             line_strip.ns = ns;
@@ -457,7 +461,7 @@ namespace rog_map {
                                   const int& id = -1) {
             visualization_msgs::msg::Marker marker;
             marker.header.frame_id = "world";
-            marker.header.stamp = rclcpp::Time(stamp);
+            marker.header.stamp = rclcpp::Time(static_cast<int64_t>(stamp * 1e9));
             marker.action = visualization_msgs::msg::Marker::ADD;
             marker.pose.orientation.w = 1.0;
             marker.ns = ns.c_str();
@@ -489,11 +493,11 @@ namespace rog_map {
             visualization_msgs::msg::Marker marker_ball;
             static int cnt = 0;
             Vec3f cur_pos = pt;
-            if (isnan(pt.x()) || isnan(pt.y()) || isnan(pt.z())) {
+            if (std::isnan(pt.x()) || std::isnan(pt.y()) || std::isnan(pt.z())) {
                 return;
             }
             marker_ball.header.frame_id = "world";
-            marker_ball.header.stamp = rclcpp::Time(stamp);
+            marker_ball.header.stamp = rclcpp::Time(static_cast<int64_t>(stamp * 1e9));
             marker_ball.ns = ns.c_str();
             marker_ball.id = id >= 0 ? id : cnt++;
             marker_ball.action = visualization_msgs::msg::Marker::ADD;
@@ -516,7 +520,7 @@ namespace rog_map {
             if (print_ns) {
                 visualization_msgs::msg::Marker marker;
                 marker.header.frame_id = "world";
-                marker.header.stamp = rclcpp::Time(stamp);
+                marker.header.stamp = rclcpp::Time(static_cast<int64_t>(stamp * 1e9));
                 marker.action = visualization_msgs::msg::Marker::ADD;
                 marker.pose.orientation.w = 1.0;
                 marker.ns = ns + "_text";

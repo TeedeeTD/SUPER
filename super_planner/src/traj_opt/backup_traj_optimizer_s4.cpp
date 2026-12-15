@@ -86,7 +86,7 @@ void BackupTrajOpt::constraintsFunctional(const Eigen::VectorXd &T,
     Eigen::Matrix<double, 8, 1> beta0, beta1, beta2, beta3, beta4;
     Eigen::Vector3d outerNormal;
 
-    double violaPos, violaVel, violaAcc, violaJer, violaOmg, violaThrust;
+    double violaPos = 0.0, violaVel = 0.0, violaAcc = 0.0, violaJer = 0.0, violaOmg = 0.0, violaThrust = 0.0;
     double violaPosPenaD, violaVelPenaD, violaAccPenaD, violaJerPenaD, violaOmgPenaD, violaThrustPenaD;
     double violaPosPena, violaVelPena, violaAccPena, violaJerPena, violaOmgPena, violaThrustPena;
     double node, pena;

@@ -1,0 +1,103 @@
+# Hướng dẫn chạy mô phỏng SUPER (ROS 2 Humble + Gazebo Harmonic)
+
+## Map 1: Rừng 3D (`forest`)
+
+### 1. Khởi chạy mô phỏng (Gazebo Harmonic + RViz2 + SUPER)
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest
+```
+- Chạy không giao diện (headless): thêm `headless:=true rviz:=false`.
+
+### 2. Cất cánh & Gửi điểm đích bay tránh vật cản
+1. Sau khi khởi chạy, drone tự cất cánh và giữ độ cao hover tại `z = 1.5 m`.
+2. Trên **RViz2**, nhấn phím `G` (**2D Goal Pose**) và kéo chuột để chọn vị trí đích (topic `/goal_pose`), hoặc gửi trực tiếp qua terminal:
+```bash
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 25.0, y: 10.0, z: 1.8}, orientation: {w: 1.0}}}"
+```
+
+### 3. Tùy biến kích thước / mật độ rừng (nếu muốn)
+```bash
+python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scripts/generate_forest_world.py \
+  --size 200 --ground-size 500 --trees 220 --min-spacing 7.5 --clearing-radius 7.5 --seed 42
+```
+- `--size`: cạnh vùng trồng cây (`m`, chia đều quanh gốc tọa độ).
+- `--ground-size`: kích thước mặt đất `ground_plane` (`m`, nên lớn hơn `--size`).
+- `--trees`: số lượng cây mục tiêu (`Oak Tree` + `Pine Tree`).
+- `--min-spacing`: khoảng cách tối thiểu giữa 2 gốc cây (`m`).
+- `--clearing-radius`: bán kính khoảng trống cất cánh tại `(0, 0)` (`m`).
+- `--seed`: seed ngẫu nhiên để đổi bố cục cây.
+
+## Map 2: Đô thị nhà cao ốc (`city`)
+
+### 1. Khởi chạy mô phỏng
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=city
+```
+- Chạy không giao diện (headless): thêm `headless:=true rviz:=false`.
+
+### 2. Gửi điểm đích bay xuyên hẻm phố / cầu vượt trên không
+Sau khi drone hover tại `z = 1.5 m`, nhấn `G` (**2D Goal Pose**) trên **RViz2** hoặc chạy:
+```bash
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 36.0, y: 18.0, z: 2.0}, orientation: {w: 1.0}}}"
+```
+
+### 3. Tùy biến độ cao / mật độ cao ốc (nếu muốn)
+```bash
+python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scripts/generate_city_world.py \
+  --size 240 --cell-size 18 --street-width 5.5 --min-height 16 --max-height 65 --skybridge-prob 0.18
+```
+
+## Map 3: Mê cung 3D (`maze`)
+
+### 1. Khởi chạy mô phỏng
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=maze
+```
+- Drone cất cánh ở tâm `(0, 0)` (bãi tròn xanh) giữa mê cung `90×90 m`, tường cao `8 m`, 4 cổng thoát xanh lá nằm tại `(0, ±46.5)` và `(±46.5, 0)`.
+
+### 2. Gửi điểm đích ra cổng thoát mê cung
+```bash
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 46.5, y: 0.0, z: 1.5}, orientation: {w: 1.0}}}"
+```
+
+### 3. Sinh lại mê cung mới (nếu muốn)
+```bash
+python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scripts/generate_maze_world.py \
+  --size 90 --cell-size 6.0 --wall-height 8.0 --braid-prob 0.25 --arch-prob 0.18 --seed 42
+```
+
+## Map 4+: Bộ 43 map từ `mertgulerx/world-collection`
+
+Tất cả 43 world đã được tích hợp sẵn vào `simulation/gz/worlds/` và launch file tự động chọn điểm spawn an toàn từ `world_spawns.yaml` (không bị kẹt tường tại `(0, 0)`):
+
+```bash
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=<TEN_WORLD>
+```
+
+| Nhóm | Các map nổi bật (`world:=...`) | Mô tả |
+| --- | --- | --- |
+| **F1 — Mê cung (`8` map)** | `F1_maze_s08_braid50_kr`, `F1_maze_s08_braid50_rb`, `F1_maze_s08_perfect_kr`, `F1_maze_s08_perfect_rb`, `F1_maze_s14_braid50_kr`, `F1_maze_s14_braid50_rb`, `F1_maze_s14_perfect_kr`, `F1_maze_s14_perfect_rb` | Mê cung 8×8 và 14×14 (hành lang 2.0–2.2 m, perfect hoặc có vòng lặp braid 50%) |
+| **F2 — Văn phòng (`8` map)** | `F2_office_f30x20_r08_d1`, `F2_office_f30x20_r08_d2`, `F2_office_f30x20_r20_d1`, `F2_office_f30x20_r20_d2`, `F2_office_f50x30_r08_d1`, `F2_office_f50x30_r08_d2`, `F2_office_f50x30_r20_d1`, `F2_office_f50x30_r20_d2` | Văn phòng `30×20 m` và `50×30 m`, 8–20 phòng, cửa 1.2 m |
+| **F3 — Kệ kho (`5` map)** | `F3_aisles_h30x20_a150_x1`, `F3_aisles_h30x20_a150_x3`, `F3_aisles_h30x20_a300_x1`, `F3_aisles_h30x20_a300_x3`, `F3_aisles_h60x40_a300_x1` | Lối đi kho hàng `30×20 m` và `60×40 m`, rộng `1.5–3.0 m` |
+| **F4 — Rừng có tường (`3` map)** | `F4_forest_s40_d003`, `F4_forest_s80_d001`, `F4_forest_s80_d003` | Rừng thân cột `40×40 m` và `80×80 m` |
+| **F5 — Đô thị (`1` map)** | `F5_urban_w06_b15` | Khối nhà đô thị đường 6 m |
+| **LS — Siêu lớn (`1` map)** | `LS1_gargantua` | Map khám phá khổng lồ (~243,701 m²) |
+| **RP — Thực tế (`3` map)** | `RP1_aces3_austin`, `RP2_industrial_warehouse`, `RP3_santa_maria_del_mar` | Tòa nhà ACES3, nhà kho công nghiệp, khu phố Barcelona |
+| **P & MO (`4` map)** | `P1_racetrack_office`, `P2_lobby_wing`, `MO1_office_strip_moving`, `MO2_warehouse_moving` | Đường đua văn phòng, sảnh, nhà kho |
+| **SC — Thử thách (`10` map)** | `SC1_square_loop`, `SC2a_narrow_passage_1m2`, `SC2b_narrow_passage_2m0`, `SC3_dead_end_comb`, `SC4_office_strip`, `SC5_nested_pockets`, `SC6_open_hall`, `SC7a_clutter_field_low`, `SC7b_clutter_field_high`, `SC8_zigzag` | 10 bài test chuyên biệt (vòng lặp, khe hẹp 1.2 m, ngõ cụt, bãi vật cản, zigzag) |
+
+### 4. Build lại khi sửa code C++
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+```

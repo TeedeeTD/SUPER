@@ -19,9 +19,6 @@ add_definitions(-DROOT_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/\")
 add_definitions(-DUSE_ROS2)
 
 
-# for CLION to search the package
-set(CMAKE_PREFIX_PATH ../../../../install)
-
 ## ROS Related packages
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)

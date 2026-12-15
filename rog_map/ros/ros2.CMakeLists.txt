@@ -20,7 +20,7 @@ add_definitions(-DROOT_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/\")
 # Define the voxelize and raycasting method
 add_definitions(-DORIGIN_AT_CORNER)
 
-string(TOUPPER $ENV{ROS_DISTRO} ROS_VERSION)
+string(TOUPPER "$ENV{ROS_DISTRO}" ROS_VERSION)
 message(STATUS "ROS version: ${ROS_VERSION}")
 
 message("Using ROS2")
@@ -28,15 +28,17 @@ add_definitions(-DUSE_ROS2)
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
+find_package(Eigen3 REQUIRED)
 find_package(PCL REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(pcl_conversions REQUIRED)
 
 set(includes
         include
-        ${Eigen_INCLUDE_DIRS}
+        ${Eigen3_INCLUDE_DIRS}
         #            ${OpenCV_INCLUDE_DIRS}
         ${PCL_INCLUDE_DIRS}
 )

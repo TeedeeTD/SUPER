@@ -322,24 +322,30 @@ namespace fsm {
 
             if (cfg_.timer_en) {
                 exec_cbk_group_ = nh_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
-                execution_timer_ = nh_->create_wall_timer(
+                execution_timer_ = rclcpp::create_timer(
+                        nh_,
+                        nh_->get_clock(),
                         std::chrono::milliseconds(10),
                         std::bind(&FsmRos2::mainFsmTimerCallback, this),
                         exec_cbk_group_
                 );
 
                 cmd_cbk_group_ = nh_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
-                cmd_timer_ = nh_->create_wall_timer(
+                cmd_timer_ = rclcpp::create_timer(
+                        nh_,
+                        nh_->get_clock(),
                         std::chrono::milliseconds(10),
                         std::bind(&FsmRos2::pubCmdTimerCallback, this),
                         cmd_cbk_group_
                 );
                 const int replan_ratems = static_cast<int>(1.0 / cfg_.replan_rate * 1000);
                 replan_cbk_group_ = nh_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
-                replan_timer_ = nh_->create_wall_timer(
+                replan_timer_ = rclcpp::create_timer(
+                        nh_,
+                        nh_->get_clock(),
                         std::chrono::milliseconds(replan_ratems),
                         std::bind(&FsmRos2::replanTimerCallback, this),
-                        exec_cbk_group_
+                        replan_cbk_group_
                 );
             }
 

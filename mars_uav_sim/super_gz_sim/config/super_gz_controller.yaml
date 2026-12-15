@@ -1,0 +1,21 @@
+se3_controller_node:
+  ros__parameters:
+    mass: 1.64
+    gravity: 9.8
+    arm_xy: 0.099
+    motor_constant: 8.54858e-6
+    moment_constant: 0.016
+    max_rot_velocity: 1660.0
+    inertia_diag: [0.0067, 0.0067, 0.0096]
+    kp: [5.7, 5.7, 4.2]
+    kv: [3.4, 3.4, 2.8]
+    ki_z: 0.5
+    kr: [225.0, 225.0, 64.0]
+    kw: [27.0, 27.0, 14.4]
+    max_tilt_deg: 45.0
+    hover_height: 1.5
+    takeoff_speed: 0.8
+    control_rate_hz: 200.0
+    odom_topic: "/model/super_uav/odometry"
+    cmd_topic: "/planning/pos_cmd"
+    motor_topic: "/super_uav/command/motor_speed"
