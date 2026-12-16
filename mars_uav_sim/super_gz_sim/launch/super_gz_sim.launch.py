@@ -7,10 +7,16 @@ from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
     OpaqueFunction,
+    RegisterEventHandler,
 )
 from launch.conditions import IfCondition
+from launch.event_handlers import OnProcessExit
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+
+
+def _is_truthy(val: str) -> bool:
+    return val.strip().lower() in ("1", "true", "yes", "on")
 
 
 def _launch_setup(context, *args, **kwargs):
@@ -18,14 +24,21 @@ def _launch_setup(context, *args, **kwargs):
     bridge_cfg = os.path.join(pkg_share, "config", "bridge.yaml")
     ctrl_cfg = os.path.join(pkg_share, "config", "super_gz_controller.yaml")
     planner_cfg = os.path.join(pkg_share, "config", "super_gz_planner.yaml")
-    rviz_cfg = os.path.join(pkg_share, "rviz", "super_gz.rviz")
 
     world_name = LaunchConfiguration("world").perform(context)
     headless = LaunchConfiguration("headless").perform(context).lower() == "true"
     use_rviz = LaunchConfiguration("rviz").perform(context).lower() == "true"
+    no_follow = _is_truthy(LaunchConfiguration("no_follow").perform(context))
+    follow_x = float(LaunchConfiguration("follow_offset_x").perform(context))
+    follow_y = float(LaunchConfiguration("follow_offset_y").perform(context))
+    follow_z = float(LaunchConfiguration("follow_offset_z").perform(context))
     spawn_x = LaunchConfiguration("spawn_x").perform(context)
     spawn_y = LaunchConfiguration("spawn_y").perform(context)
     spawn_z = LaunchConfiguration("spawn_z").perform(context)
+
+    rviz_cfg = os.path.join(
+        pkg_share, "rviz", "super_gz.rviz" if no_follow else "super_gz_follow.rviz"
+    )
 
     world_sdf = world_name if world_name.endswith(".sdf") else f"{world_name}.sdf"
     world_key = os.path.splitext(os.path.basename(world_sdf))[0]
@@ -111,7 +124,7 @@ def _launch_setup(context, *args, **kwargs):
         output="screen",
     )
 
-    return [
+    actions = [
         gz_sim,
         spawn_uav,
         gz_bridge,
@@ -120,6 +133,40 @@ def _launch_setup(context, *args, **kwargs):
         super_planner,
         rviz_node,
     ]
+
+    if not headless and not no_follow:
+        follow_script = "\n".join([
+            "import subprocess, time",
+            "t0 = time.time()",
+            "while time.time() - t0 < 25.0:",
+            "    r = subprocess.run(['gz', 'topic', '-i', '-t', '/gui/track'], capture_output=True, text=True)",
+            "    lines = [l.strip() for l in r.stdout.splitlines()]",
+            "    idx = next((i for i, l in enumerate(lines) if 'Subscribers' in l), None)",
+            "    if idx is not None and any(lines[idx + 1:]):",
+            "        break",
+            "    time.sleep(0.5)",
+            "time.sleep(0.5)",
+            f"msg = \"track_mode: FOLLOW, follow_target: {{name: 'super_uav'}}, follow_offset: {{x: {follow_x}, y: {follow_y}, z: {follow_z}}}, follow_pgain: 1.0, track_pgain: 1.0\"",
+            "cmd = ['gz', 'topic', '-t', '/gui/track', '-m', 'gz.msgs.CameraTrack', '-p', msg]",
+            "subprocess.run(cmd, check=False)",
+            "time.sleep(0.5)",
+            "subprocess.run(cmd, check=False)",
+            f"print('[super_gz_sim] Camera follow enabled for super_uav (offset: {follow_x}, {follow_y}, {follow_z})', flush=True)",
+        ])
+        follow_camera = ExecuteProcess(
+            cmd=["python3", "-c", follow_script],
+            output="screen",
+        )
+        actions.append(
+            RegisterEventHandler(
+                OnProcessExit(
+                    target_action=spawn_uav,
+                    on_exit=[follow_camera],
+                )
+            )
+        )
+
+    return actions
 
 
 def generate_launch_description():
@@ -130,6 +177,18 @@ def generate_launch_description():
                               description="Run Gazebo server headless with ogre2 rendering"),
         DeclareLaunchArgument("rviz", default_value="true",
                               description="Launch RViz2"),
+        DeclareLaunchArgument("no_follow",
+                              default_value=os.environ.get("NO_FOLLOW", os.environ.get("SUPER_GZ_NO_FOLLOW", "0")),
+                              description="Disable camera follow in Gazebo GUI and RViz2 (or set env NO_FOLLOW=1)"),
+        DeclareLaunchArgument("follow_offset_x",
+                              default_value=os.environ.get("FOLLOW_OFFSET_X", os.environ.get("SUPER_GZ_FOLLOW_OFFSET_X", "-2.0")),
+                              description="Gazebo camera follow X offset in meters"),
+        DeclareLaunchArgument("follow_offset_y",
+                              default_value=os.environ.get("FOLLOW_OFFSET_Y", os.environ.get("SUPER_GZ_FOLLOW_OFFSET_Y", "-2.0")),
+                              description="Gazebo camera follow Y offset in meters"),
+        DeclareLaunchArgument("follow_offset_z",
+                              default_value=os.environ.get("FOLLOW_OFFSET_Z", os.environ.get("SUPER_GZ_FOLLOW_OFFSET_Z", "2.0")),
+                              description="Gazebo camera follow Z offset in meters"),
         DeclareLaunchArgument("spawn_x", default_value="auto"),
         DeclareLaunchArgument("spawn_y", default_value="auto"),
         DeclareLaunchArgument("spawn_z", default_value="0.14"),

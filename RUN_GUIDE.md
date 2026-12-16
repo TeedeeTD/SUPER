@@ -75,7 +75,30 @@ python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scr
   --size 90 --cell-size 6.0 --wall-height 8.0 --braid-prob 0.25 --arch-prob 0.18 --seed 42
 ```
 
-## Map 4+: Bộ 43 map từ `mertgulerx/world-collection`
+## Map 4: Hành lang dây điện bó song song (`wires`)
+
+Hành lang dài `90 m` gồm `14` cột chính + `12` cột phụ với `60` bó dây song song gọn gàng (`227` sợi dây võng catenary `2.5–18 mm`, gồm các bó vượt trên/chui dưới/cửa sổ và màn dây mảnh `2.5–11 mm` ở cuối tuyến):
+
+### 1. Khởi chạy mô phỏng
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=wires
+```
+
+### 2. Gửi điểm đích bay xuyên hành lang dây đến bãi đích đỏ `(85, 0)`
+```bash
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 85.0, y: 0.0, z: 2.0}, orientation: {w: 1.0}}}"
+```
+
+### 3. Tùy biến số sợi trong mỗi bó / đường kính dây (nếu muốn)
+```bash
+python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scripts/generate_wires_world.py \
+  --length 90 --width 28 --bundle-size 4 --min-diameter-mm 2.5 --max-diameter-mm 22.0
+```
+
+## Map 5+: Bộ 43 map từ `mertgulerx/world-collection`
 
 Tất cả 43 world đã được tích hợp sẵn vào `simulation/gz/worlds/` và launch file tự động chọn điểm spawn an toàn từ `world_spawns.yaml` (không bị kẹt tường tại `(0, 0)`):
 
@@ -95,7 +118,17 @@ ros2 launch super_gz_sim super_gz_sim.launch.py world:=<TEN_WORLD>
 | **P & MO (`4` map)** | `P1_racetrack_office`, `P2_lobby_wing`, `MO1_office_strip_moving`, `MO2_warehouse_moving` | Đường đua văn phòng, sảnh, nhà kho |
 | **SC — Thử thách (`10` map)** | `SC1_square_loop`, `SC2a_narrow_passage_1m2`, `SC2b_narrow_passage_2m0`, `SC3_dead_end_comb`, `SC4_office_strip`, `SC5_nested_pockets`, `SC6_open_hall`, `SC7a_clutter_field_low`, `SC7b_clutter_field_high`, `SC8_zigzag` | 10 bài test chuyên biệt (vòng lặp, khe hẹp 1.2 m, ngõ cụt, bãi vật cản, zigzag) |
 
-### 4. Build lại khi sửa code C++
+### 4. Tùy chọn Camera Follow (`NO_FOLLOW`, giống `PX4_GZ_NO_FOLLOW`)
+- **Mặc định (Follow BẬT):** Cả Gazebo GUI và RViz2 tự động bám theo `super_uav`.
+- **Tắt follow (`NO_FOLLOW=1`):**
+```bash
+NO_FOLLOW=1 ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest
+# hoặc truyền qua launch arg:
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest no_follow:=1
+```
+- **Chỉnh góc nhìn camera follow (tuỳ chọn):** `FOLLOW_OFFSET_X=-3.0 FOLLOW_OFFSET_Y=-3.0 FOLLOW_OFFSET_Z=2.5` (hoặc `follow_offset_x:=-3.0 follow_offset_y:=-3.0 follow_offset_z:=2.5`).
+
+### 5. Build lại khi sửa code C++
 ```bash
 cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
 source /opt/ros/humble/setup.bash
