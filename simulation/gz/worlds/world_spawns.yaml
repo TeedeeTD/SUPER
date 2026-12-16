@@ -127,3 +127,45 @@ SC7b_clutter_field_high:
 SC8_zigzag:
 - -13.5
 - -8.4
+suite_a_sparse_s1:
+- 0.0
+- -50.0
+suite_a_sparse_s2:
+- 0.0
+- -50.0
+suite_a_sparse_s3:
+- 0.0
+- -50.0
+suite_a_medium_s1:
+- 0.0
+- -50.0
+suite_a_medium_s2:
+- 0.0
+- -50.0
+suite_a_medium_s3:
+- 0.0
+- -50.0
+suite_a_dense_s1:
+- 0.0
+- -50.0
+suite_a_dense_s2:
+- 0.0
+- -50.0
+suite_a_dense_s3:
+- 0.0
+- -50.0
+suite_b_wire_30mm:
+- 0.0
+- -4.0
+suite_b_wire_20mm:
+- 0.0
+- -4.0
+suite_b_wire_11mm:
+- 0.0
+- -4.0
+suite_b_wire_2p5mm:
+- 0.0
+- -4.0
+suite_c_moving_boxes:
+- 0.0
+- 0.0

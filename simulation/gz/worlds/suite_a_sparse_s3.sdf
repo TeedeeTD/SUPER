@@ -1,0 +1,3705 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="suite_a_sparse_s3">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.48 0.50 0.48 1</ambient>
+      <background>0.68 0.78 0.88 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light name="sunUTC" type="directional">
+      <pose>0 0 200 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1.1</intensity>
+      <direction>0.2 0.5 -0.85</direction>
+      <diffuse>0.92 0.92 0.88 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>160.0 160.0</size></plane></geometry>
+          <surface><friction><ode><mu>0.85</mu><mu2>0.85</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>160.0 160.0</size></plane></geometry>
+          <material>
+            <ambient>0.25 0.32 0.18 1</ambient>
+            <diffuse>0.33 0.42 0.24 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="forest_trunks">
+      <static>true</static>
+      <link name="trunks_link">
+        <collision name="trunk_0000_col">
+          <pose>-9.0858 51.0996 2.4972 0.0 0.0 1.62531</pose>
+          <geometry><cylinder><radius>0.1434</radius><length>5.1944</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0000_vis">
+          <pose>-9.0858 51.0996 2.4972 0.0 0.0 1.62531</pose>
+          <geometry><cylinder><radius>0.1434</radius><length>5.1944</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0001_col">
+          <pose>0.3156 -11.0876 2.3948 0.0 0.0 1.61188</pose>
+          <geometry><cylinder><radius>0.1692</radius><length>4.9897</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0001_vis">
+          <pose>0.3156 -11.0876 2.3948 0.0 0.0 1.61188</pose>
+          <geometry><cylinder><radius>0.1692</radius><length>4.9897</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0002_col">
+          <pose>0.8519 20.275 2.0607 0.0 0.0 3.09689</pose>
+          <geometry><cylinder><radius>0.1913</radius><length>4.3215</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0002_vis">
+          <pose>0.8519 20.275 2.0607 0.0 0.0 3.09689</pose>
+          <geometry><cylinder><radius>0.1913</radius><length>4.3215</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0003_col">
+          <pose>8.2276 35.1447 2.1401 0.0 0.0 1.44021</pose>
+          <geometry><cylinder><radius>0.201</radius><length>4.4802</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0003_vis">
+          <pose>8.2276 35.1447 2.1401 0.0 0.0 1.44021</pose>
+          <geometry><cylinder><radius>0.201</radius><length>4.4802</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0004_col">
+          <pose>-3.1461 -37.3907 2.3978 0.0 0.0 5.19748</pose>
+          <geometry><cylinder><radius>0.1907</radius><length>4.9956</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0004_vis">
+          <pose>-3.1461 -37.3907 2.3978 0.0 0.0 5.19748</pose>
+          <geometry><cylinder><radius>0.1907</radius><length>4.9956</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0005_col">
+          <pose>3.9272 16.6929 2.4793 0.0 0.0 4.6033</pose>
+          <geometry><cylinder><radius>0.1502</radius><length>5.1585</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0005_vis">
+          <pose>3.9272 16.6929 2.4793 0.0 0.0 4.6033</pose>
+          <geometry><cylinder><radius>0.1502</radius><length>5.1585</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0006_col">
+          <pose>9.6417 41.807 2.3784 0.0 0.0 4.34181</pose>
+          <geometry><cylinder><radius>0.2253</radius><length>4.9568</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0006_vis">
+          <pose>9.6417 41.807 2.3784 0.0 0.0 4.34181</pose>
+          <geometry><cylinder><radius>0.2253</radius><length>4.9568</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0007_col">
+          <pose>-7.2239 36.7664 2.3218 0.0 0.0 3.09949</pose>
+          <geometry><cylinder><radius>0.1623</radius><length>4.8437</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0007_vis">
+          <pose>-7.2239 36.7664 2.3218 0.0 0.0 3.09949</pose>
+          <geometry><cylinder><radius>0.1623</radius><length>4.8437</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0008_col">
+          <pose>-4.4539 5.8119 2.4204 0.0 0.0 5.704</pose>
+          <geometry><cylinder><radius>0.2251</radius><length>5.0408</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0008_vis">
+          <pose>-4.4539 5.8119 2.4204 0.0 0.0 5.704</pose>
+          <geometry><cylinder><radius>0.2251</radius><length>5.0408</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0009_col">
+          <pose>5.9143 -1.6512 2.298 -0.2811 -0.23475 1.48306</pose>
+          <geometry><cylinder><radius>0.1419</radius><length>5.1328</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0009_vis">
+          <pose>5.9143 -1.6512 2.298 -0.2811 -0.23475 1.48306</pose>
+          <geometry><cylinder><radius>0.1419</radius><length>5.1328</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0010_col">
+          <pose>-6.4794 23.6466 2.1877 0.15506 -0.0014 4.10091</pose>
+          <geometry><cylinder><radius>0.1287</radius><length>4.631</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0010_vis">
+          <pose>-6.4794 23.6466 2.1877 0.15506 -0.0014 4.10091</pose>
+          <geometry><cylinder><radius>0.1287</radius><length>4.631</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0011_col">
+          <pose>-9.1775 38.547 2.1292 0.0 0.0 0.39615</pose>
+          <geometry><cylinder><radius>0.1956</radius><length>4.4583</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0011_vis">
+          <pose>-9.1775 38.547 2.1292 0.0 0.0 0.39615</pose>
+          <geometry><cylinder><radius>0.1956</radius><length>4.4583</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0012_col">
+          <pose>-4.7843 0.4257 2.1749 0.30412 0.2095 1.15947</pose>
+          <geometry><cylinder><radius>0.2225</radius><length>4.8752</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0012_vis">
+          <pose>-4.7843 0.4257 2.1749 0.30412 0.2095 1.15947</pose>
+          <geometry><cylinder><radius>0.2225</radius><length>4.8752</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0013_col">
+          <pose>1.51 -46.8267 2.1058 0.0 0.0 2.19521</pose>
+          <geometry><cylinder><radius>0.1693</radius><length>4.4115</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0013_vis">
+          <pose>1.51 -46.8267 2.1058 0.0 0.0 2.19521</pose>
+          <geometry><cylinder><radius>0.1693</radius><length>4.4115</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0014_col">
+          <pose>-1.5346 -17.4404 2.3286 0.0 0.0 3.3228</pose>
+          <geometry><cylinder><radius>0.1776</radius><length>4.8572</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0014_vis">
+          <pose>-1.5346 -17.4404 2.3286 0.0 0.0 3.3228</pose>
+          <geometry><cylinder><radius>0.1776</radius><length>4.8572</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0015_col">
+          <pose>-3.9449 -11.188 2.229 0.0 0.0 1.00203</pose>
+          <geometry><cylinder><radius>0.1293</radius><length>4.6579</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0015_vis">
+          <pose>-3.9449 -11.188 2.229 0.0 0.0 1.00203</pose>
+          <geometry><cylinder><radius>0.1293</radius><length>4.6579</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0016_col">
+          <pose>-3.5432 6.1446 2.1838 0.26814 0.19774 5.77656</pose>
+          <geometry><cylinder><radius>0.1783</radius><length>4.8311</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0016_vis">
+          <pose>-3.5432 6.1446 2.1838 0.26814 0.19774 5.77656</pose>
+          <geometry><cylinder><radius>0.1783</radius><length>4.8311</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0017_col">
+          <pose>-3.0995 -25.0922 2.4734 0.0 0.0 5.9289</pose>
+          <geometry><cylinder><radius>0.1603</radius><length>5.1467</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0017_vis">
+          <pose>-3.0995 -25.0922 2.4734 0.0 0.0 5.9289</pose>
+          <geometry><cylinder><radius>0.1603</radius><length>5.1467</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0018_col">
+          <pose>9.5258 -3.8998 2.022 0.0 0.0 1.60857</pose>
+          <geometry><cylinder><radius>0.2164</radius><length>4.2439</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0018_vis">
+          <pose>9.5258 -3.8998 2.022 0.0 0.0 1.60857</pose>
+          <geometry><cylinder><radius>0.2164</radius><length>4.2439</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0019_col">
+          <pose>-3.217 18.5889 2.2177 -0.10728 0.19456 0.16555</pose>
+          <geometry><cylinder><radius>0.181</radius><length>4.7518</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0019_vis">
+          <pose>-3.217 18.5889 2.2177 -0.10728 0.19456 0.16555</pose>
+          <geometry><cylinder><radius>0.181</radius><length>4.7518</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0020_col">
+          <pose>-9.2998 15.6466 2.1103 0.08082 -0.09771 6.11647</pose>
+          <geometry><cylinder><radius>0.1299</radius><length>4.4563</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0020_vis">
+          <pose>-9.2998 15.6466 2.1103 0.08082 -0.09771 6.11647</pose>
+          <geometry><cylinder><radius>0.1299</radius><length>4.4563</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0021_col">
+          <pose>6.9895 -49.9301 2.4512 0.0 0.0 1.1152</pose>
+          <geometry><cylinder><radius>0.2387</radius><length>5.1024</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0021_vis">
+          <pose>6.9895 -49.9301 2.4512 0.0 0.0 1.1152</pose>
+          <geometry><cylinder><radius>0.2387</radius><length>5.1024</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0022_col">
+          <pose>4.2289 -24.3623 2.3637 0.0 0.0 2.66176</pose>
+          <geometry><cylinder><radius>0.2352</radius><length>4.9274</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0022_vis">
+          <pose>4.2289 -24.3623 2.3637 0.0 0.0 2.66176</pose>
+          <geometry><cylinder><radius>0.2352</radius><length>4.9274</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0023_col">
+          <pose>6.9228 5.3737 2.4347 0.13187 0.01154 5.79491</pose>
+          <geometry><cylinder><radius>0.2135</radius><length>5.1142</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0023_vis">
+          <pose>6.9228 5.3737 2.4347 0.13187 0.01154 5.79491</pose>
+          <geometry><cylinder><radius>0.2135</radius><length>5.1142</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0024_col">
+          <pose>-3.3191 -13.3762 2.2741 0.0 0.0 5.14384</pose>
+          <geometry><cylinder><radius>0.1867</radius><length>4.7482</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0024_vis">
+          <pose>-3.3191 -13.3762 2.2741 0.0 0.0 5.14384</pose>
+          <geometry><cylinder><radius>0.1867</radius><length>4.7482</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0025_col">
+          <pose>-0.7049 28.9307 2.3749 0.0 0.0 3.19059</pose>
+          <geometry><cylinder><radius>0.1363</radius><length>4.9498</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0025_vis">
+          <pose>-0.7049 28.9307 2.3749 0.0 0.0 3.19059</pose>
+          <geometry><cylinder><radius>0.1363</radius><length>4.9498</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0026_col">
+          <pose>-7.0831 40.3254 2.3819 0.0 0.0 0.07009</pose>
+          <geometry><cylinder><radius>0.1371</radius><length>4.9638</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0026_vis">
+          <pose>-7.0831 40.3254 2.3819 0.0 0.0 0.07009</pose>
+          <geometry><cylinder><radius>0.1371</radius><length>4.9638</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0027_col">
+          <pose>8.8617 27.0947 2.0892 0.0 0.0 2.85164</pose>
+          <geometry><cylinder><radius>0.1321</radius><length>4.3784</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0027_vis">
+          <pose>8.8617 27.0947 2.0892 0.0 0.0 2.85164</pose>
+          <geometry><cylinder><radius>0.1321</radius><length>4.3784</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0028_col">
+          <pose>1.3407 -8.8059 2.0127 0.08586 -0.12662 2.45965</pose>
+          <geometry><cylinder><radius>0.1207</radius><length>4.2753</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0028_vis">
+          <pose>1.3407 -8.8059 2.0127 0.08586 -0.12662 2.45965</pose>
+          <geometry><cylinder><radius>0.1207</radius><length>4.2753</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0029_col">
+          <pose>5.1038 -51.2324 2.125 0.0 0.0 2.14384</pose>
+          <geometry><cylinder><radius>0.2</radius><length>4.45</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0029_vis">
+          <pose>5.1038 -51.2324 2.125 0.0 0.0 2.14384</pose>
+          <geometry><cylinder><radius>0.2</radius><length>4.45</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0030_col">
+          <pose>-8.2637 24.0612 2.3803 -0.0809 -0.1257 4.22447</pose>
+          <geometry><cylinder><radius>0.1282</radius><length>5.0164</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0030_vis">
+          <pose>-8.2637 24.0612 2.3803 -0.0809 -0.1257 4.22447</pose>
+          <geometry><cylinder><radius>0.1282</radius><length>5.0164</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0031_col">
+          <pose>9.4816 -31.0282 2.3612 -0.11315 -0.25873 6.16927</pose>
+          <geometry><cylinder><radius>0.1317</radius><length>5.1246</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0031_vis">
+          <pose>9.4816 -31.0282 2.3612 -0.11315 -0.25873 6.16927</pose>
+          <geometry><cylinder><radius>0.1317</radius><length>5.1246</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0032_col">
+          <pose>1.824 33.9424 2.3976 0.0 0.0 4.79528</pose>
+          <geometry><cylinder><radius>0.1423</radius><length>4.9952</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0032_vis">
+          <pose>1.824 33.9424 2.3976 0.0 0.0 4.79528</pose>
+          <geometry><cylinder><radius>0.1423</radius><length>4.9952</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0033_col">
+          <pose>2.6464 -39.4372 2.2567 0.19741 -0.05231 2.88848</pose>
+          <geometry><cylinder><radius>0.1684</radius><length>4.8133</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0033_vis">
+          <pose>2.6464 -39.4372 2.2567 0.19741 -0.05231 2.88848</pose>
+          <geometry><cylinder><radius>0.1684</radius><length>4.8133</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0034_col">
+          <pose>7.3358 48.145 2.3373 0.0 0.0 5.41467</pose>
+          <geometry><cylinder><radius>0.1971</radius><length>4.8746</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0034_vis">
+          <pose>7.3358 48.145 2.3373 0.0 0.0 5.41467</pose>
+          <geometry><cylinder><radius>0.1971</radius><length>4.8746</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0035_col">
+          <pose>-1.9772 -40.5114 2.2106 0.0 0.0 5.54092</pose>
+          <geometry><cylinder><radius>0.1986</radius><length>4.6213</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0035_vis">
+          <pose>-1.9772 -40.5114 2.2106 0.0 0.0 5.54092</pose>
+          <geometry><cylinder><radius>0.1986</radius><length>4.6213</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0036_col">
+          <pose>6.0969 -40.088 2.2912 -0.19886 0.0543 5.98716</pose>
+          <geometry><cylinder><radius>0.181</radius><length>4.8858</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0036_vis">
+          <pose>6.0969 -40.088 2.2912 -0.19886 0.0543 5.98716</pose>
+          <geometry><cylinder><radius>0.181</radius><length>4.8858</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0037_col">
+          <pose>4.0092 -8.3764 2.4246 -0.08542 -0.10826 5.91212</pose>
+          <geometry><cylinder><radius>0.2007</radius><length>5.0976</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0037_vis">
+          <pose>4.0092 -8.3764 2.4246 -0.08542 -0.10826 5.91212</pose>
+          <geometry><cylinder><radius>0.2007</radius><length>5.0976</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0038_col">
+          <pose>8.2128 -29.9224 2.3768 0.0 0.0 1.0682</pose>
+          <geometry><cylinder><radius>0.1622</radius><length>4.9536</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0038_vis">
+          <pose>8.2128 -29.9224 2.3768 0.0 0.0 1.0682</pose>
+          <geometry><cylinder><radius>0.1622</radius><length>4.9536</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0039_col">
+          <pose>-0.3735 10.3011 2.3664 0.0 0.0 2.89086</pose>
+          <geometry><cylinder><radius>0.1544</radius><length>4.9329</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0039_vis">
+          <pose>-0.3735 10.3011 2.3664 0.0 0.0 2.89086</pose>
+          <geometry><cylinder><radius>0.1544</radius><length>4.9329</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0040_col">
+          <pose>-4.3958 51.1917 2.1578 0.0 0.0 2.90843</pose>
+          <geometry><cylinder><radius>0.1272</radius><length>4.5156</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0040_vis">
+          <pose>-4.3958 51.1917 2.1578 0.0 0.0 2.90843</pose>
+          <geometry><cylinder><radius>0.1272</radius><length>4.5156</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0041_col">
+          <pose>-4.6711 44.0448 2.404 0.0 0.0 4.59112</pose>
+          <geometry><cylinder><radius>0.153</radius><length>5.008</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0041_vis">
+          <pose>-4.6711 44.0448 2.404 0.0 0.0 4.59112</pose>
+          <geometry><cylinder><radius>0.153</radius><length>5.008</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0042_col">
+          <pose>6.8334 -7.1762 2.1919 0.05636 0.1092 0.75251</pose>
+          <geometry><cylinder><radius>0.1245</radius><length>4.6186</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0042_vis">
+          <pose>6.8334 -7.1762 2.1919 0.05636 0.1092 0.75251</pose>
+          <geometry><cylinder><radius>0.1245</radius><length>4.6186</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0043_col">
+          <pose>7.4064 27.5166 1.9827 0.07173 -0.22035 5.67243</pose>
+          <geometry><cylinder><radius>0.1501</radius><length>4.2796</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0043_vis">
+          <pose>7.4064 27.5166 1.9827 0.07173 -0.22035 5.67243</pose>
+          <geometry><cylinder><radius>0.1501</radius><length>4.2796</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0044_col">
+          <pose>-2.198 6.7641 2.0709 0.14003 -0.10613 3.90659</pose>
+          <geometry><cylinder><radius>0.1917</radius><length>4.4095</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0044_vis">
+          <pose>-2.198 6.7641 2.0709 0.14003 -0.10613 3.90659</pose>
+          <geometry><cylinder><radius>0.1917</radius><length>4.4095</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0045_col">
+          <pose>-1.5501 39.9762 1.9731 0.03944 0.35119 2.46937</pose>
+          <geometry><cylinder><radius>0.1933</radius><length>4.4192</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0045_vis">
+          <pose>-1.5501 39.9762 1.9731 0.03944 0.35119 2.46937</pose>
+          <geometry><cylinder><radius>0.1933</radius><length>4.4192</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0046_col">
+          <pose>-0.6027 -36.6164 2.4136 0.21744 -0.00999 4.41117</pose>
+          <geometry><cylinder><radius>0.2123</radius><length>5.1487</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0046_vis">
+          <pose>-0.6027 -36.6164 2.4136 0.21744 -0.00999 4.41117</pose>
+          <geometry><cylinder><radius>0.2123</radius><length>5.1487</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0047_col">
+          <pose>-9.6178 -3.7064 2.3504 0.0 0.0 3.48697</pose>
+          <geometry><cylinder><radius>0.1308</radius><length>4.9007</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0047_vis">
+          <pose>-9.6178 -3.7064 2.3504 0.0 0.0 3.48697</pose>
+          <geometry><cylinder><radius>0.1308</radius><length>4.9007</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0048_col">
+          <pose>3.6783 -38.3383 2.3459 -0.05868 -0.26168 5.72574</pose>
+          <geometry><cylinder><radius>0.231</radius><length>5.073</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0048_vis">
+          <pose>3.6783 -38.3383 2.3459 -0.05868 -0.26168 5.72574</pose>
+          <geometry><cylinder><radius>0.231</radius><length>5.073</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0049_col">
+          <pose>2.4715 -1.0068 2.1484 0.0 0.0 0.01017</pose>
+          <geometry><cylinder><radius>0.1428</radius><length>4.4968</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0049_vis">
+          <pose>2.4715 -1.0068 2.1484 0.0 0.0 0.01017</pose>
+          <geometry><cylinder><radius>0.1428</radius><length>4.4968</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0050_col">
+          <pose>-2.843 -16.9479 2.2828 -0.16638 0.10415 0.34213</pose>
+          <geometry><cylinder><radius>0.1989</radius><length>4.8587</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0050_vis">
+          <pose>-2.843 -16.9479 2.2828 -0.16638 0.10415 0.34213</pose>
+          <geometry><cylinder><radius>0.1989</radius><length>4.8587</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0051_col">
+          <pose>-2.6093 -43.8198 2.4864 0.0 0.0 5.6375</pose>
+          <geometry><cylinder><radius>0.1523</radius><length>5.1729</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0051_vis">
+          <pose>-2.6093 -43.8198 2.4864 0.0 0.0 5.6375</pose>
+          <geometry><cylinder><radius>0.1523</radius><length>5.1729</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0052_col">
+          <pose>-8.3208 12.2747 2.1236 0.0 0.0 0.94377</pose>
+          <geometry><cylinder><radius>0.1836</radius><length>4.4472</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0052_vis">
+          <pose>-8.3208 12.2747 2.1236 0.0 0.0 0.94377</pose>
+          <geometry><cylinder><radius>0.1836</radius><length>4.4472</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0053_col">
+          <pose>2.6447 16.7165 2.1421 -0.15703 0.32207 1.86473</pose>
+          <geometry><cylinder><radius>0.1306</radius><length>4.7862</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0053_vis">
+          <pose>2.6447 16.7165 2.1421 -0.15703 0.32207 1.86473</pose>
+          <geometry><cylinder><radius>0.1306</radius><length>4.7862</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0054_col">
+          <pose>8.1323 -11.9472 2.2818 0.0 0.0 3.8023</pose>
+          <geometry><cylinder><radius>0.1744</radius><length>4.7637</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0054_vis">
+          <pose>8.1323 -11.9472 2.2818 0.0 0.0 3.8023</pose>
+          <geometry><cylinder><radius>0.1744</radius><length>4.7637</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0055_col">
+          <pose>8.9964 -20.6269 2.048 0.0 0.0 0.65939</pose>
+          <geometry><cylinder><radius>0.2229</radius><length>4.296</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0055_vis">
+          <pose>8.9964 -20.6269 2.048 0.0 0.0 0.65939</pose>
+          <geometry><cylinder><radius>0.2229</radius><length>4.296</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0056_col">
+          <pose>-6.0958 47.8278 2.4482 0.0 0.0 2.65809</pose>
+          <geometry><cylinder><radius>0.1442</radius><length>5.0963</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0056_vis">
+          <pose>-6.0958 47.8278 2.4482 0.0 0.0 2.65809</pose>
+          <geometry><cylinder><radius>0.1442</radius><length>5.0963</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0057_col">
+          <pose>0.1562 5.1848 2.1756 0.0 0.0 4.0752</pose>
+          <geometry><cylinder><radius>0.1565</radius><length>4.5512</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0057_vis">
+          <pose>0.1562 5.1848 2.1756 0.0 0.0 4.0752</pose>
+          <geometry><cylinder><radius>0.1565</radius><length>4.5512</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0058_col">
+          <pose>-7.0129 -17.9884 2.2877 -0.32913 -0.04983 3.46454</pose>
+          <geometry><cylinder><radius>0.183</radius><length>5.0525</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0058_vis">
+          <pose>-7.0129 -17.9884 2.2877 -0.32913 -0.04983 3.46454</pose>
+          <geometry><cylinder><radius>0.183</radius><length>5.0525</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0059_col">
+          <pose>-8.0161 -27.5588 2.2325 0.20882 -0.17018 4.9613</pose>
+          <geometry><cylinder><radius>0.2134</radius><length>4.8385</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0059_vis">
+          <pose>-8.0161 -27.5588 2.2325 0.20882 -0.17018 4.9613</pose>
+          <geometry><cylinder><radius>0.2134</radius><length>4.8385</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0060_col">
+          <pose>-8.2694 -22.9797 2.3411 0.0 0.0 6.05853</pose>
+          <geometry><cylinder><radius>0.1421</radius><length>4.8822</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0060_vis">
+          <pose>-8.2694 -22.9797 2.3411 0.0 0.0 6.05853</pose>
+          <geometry><cylinder><radius>0.1421</radius><length>4.8822</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0061_col">
+          <pose>-1.1356 4.1934 2.474 0.0 0.0 1.25666</pose>
+          <geometry><cylinder><radius>0.2315</radius><length>5.148</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0061_vis">
+          <pose>-1.1356 4.1934 2.474 0.0 0.0 1.25666</pose>
+          <geometry><cylinder><radius>0.2315</radius><length>5.148</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0062_col">
+          <pose>0.586 14.0525 2.0874 0.0 0.0 4.29948</pose>
+          <geometry><cylinder><radius>0.2171</radius><length>4.3748</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0062_vis">
+          <pose>0.586 14.0525 2.0874 0.0 0.0 4.29948</pose>
+          <geometry><cylinder><radius>0.2171</radius><length>4.3748</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0063_col">
+          <pose>-4.4245 -30.1672 2.1748 0.0 0.0 1.4417</pose>
+          <geometry><cylinder><radius>0.2385</radius><length>4.5496</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0063_vis">
+          <pose>-4.4245 -30.1672 2.1748 0.0 0.0 1.4417</pose>
+          <geometry><cylinder><radius>0.2385</radius><length>4.5496</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0064_col">
+          <pose>-9.6885 2.2305 2.1354 0.0 0.0 4.9936</pose>
+          <geometry><cylinder><radius>0.2017</radius><length>4.4708</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0064_vis">
+          <pose>-9.6885 2.2305 2.1354 0.0 0.0 4.9936</pose>
+          <geometry><cylinder><radius>0.2017</radius><length>4.4708</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0065_col">
+          <pose>-1.5043 -13.3096 2.2814 0.0 0.0 1.50396</pose>
+          <geometry><cylinder><radius>0.1558</radius><length>4.7628</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0065_vis">
+          <pose>-1.5043 -13.3096 2.2814 0.0 0.0 1.50396</pose>
+          <geometry><cylinder><radius>0.1558</radius><length>4.7628</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0066_col">
+          <pose>-0.6529 -29.4606 2.1704 0.0 0.0 3.65411</pose>
+          <geometry><cylinder><radius>0.1387</radius><length>4.5407</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0066_vis">
+          <pose>-0.6529 -29.4606 2.1704 0.0 0.0 3.65411</pose>
+          <geometry><cylinder><radius>0.1387</radius><length>4.5407</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0067_col">
+          <pose>1.8987 19.4518 2.055 0.14312 0.0461 0.93737</pose>
+          <geometry><cylinder><radius>0.1393</radius><length>4.3591</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0067_vis">
+          <pose>1.8987 19.4518 2.055 0.14312 0.0461 0.93737</pose>
+          <geometry><cylinder><radius>0.1393</radius><length>4.3591</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0068_col">
+          <pose>5.0968 1.8336 2.1288 0.31185 -0.11021 2.66225</pose>
+          <geometry><cylinder><radius>0.2352</radius><length>4.7122</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0068_vis">
+          <pose>5.0968 1.8336 2.1288 0.31185 -0.11021 2.66225</pose>
+          <geometry><cylinder><radius>0.2352</radius><length>4.7122</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0069_col">
+          <pose>3.2543 7.1595 2.1106 0.0 0.0 4.1344</pose>
+          <geometry><cylinder><radius>0.1418</radius><length>4.4212</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0069_vis">
+          <pose>3.2543 7.1595 2.1106 0.0 0.0 4.1344</pose>
+          <geometry><cylinder><radius>0.1418</radius><length>4.4212</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0070_col">
+          <pose>8.1413 -52.4385 2.3446 0.0 0.0 5.14285</pose>
+          <geometry><cylinder><radius>0.13</radius><length>4.8892</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0070_vis">
+          <pose>8.1413 -52.4385 2.3446 0.0 0.0 5.14285</pose>
+          <geometry><cylinder><radius>0.13</radius><length>4.8892</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0071_col">
+          <pose>-5.5468 43.9785 2.1411 0.0 0.0 2.6072</pose>
+          <geometry><cylinder><radius>0.1386</radius><length>4.4822</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0071_vis">
+          <pose>-5.5468 43.9785 2.1411 0.0 0.0 2.6072</pose>
+          <geometry><cylinder><radius>0.1386</radius><length>4.4822</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0072_col">
+          <pose>-0.714 -31.9318 2.3283 0.0 0.0 1.65588</pose>
+          <geometry><cylinder><radius>0.165</radius><length>4.8567</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0072_vis">
+          <pose>-0.714 -31.9318 2.3283 0.0 0.0 1.65588</pose>
+          <geometry><cylinder><radius>0.165</radius><length>4.8567</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0073_col">
+          <pose>5.4544 -13.2083 2.1474 0.0 0.0 4.24812</pose>
+          <geometry><cylinder><radius>0.2277</radius><length>4.4949</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0073_vis">
+          <pose>5.4544 -13.2083 2.1474 0.0 0.0 4.24812</pose>
+          <geometry><cylinder><radius>0.2277</radius><length>4.4949</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0074_col">
+          <pose>7.9997 -4.3844 2.4253 -0.17075 -0.13487 2.17103</pose>
+          <geometry><cylinder><radius>0.1322</radius><length>5.1722</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0074_vis">
+          <pose>7.9997 -4.3844 2.4253 -0.17075 -0.13487 2.17103</pose>
+          <geometry><cylinder><radius>0.1322</radius><length>5.1722</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0075_col">
+          <pose>3.7108 -21.1519 2.1949 -0.13035 -0.03382 1.47705</pose>
+          <geometry><cylinder><radius>0.1507</radius><length>4.6318</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0075_vis">
+          <pose>3.7108 -21.1519 2.1949 -0.13035 -0.03382 1.47705</pose>
+          <geometry><cylinder><radius>0.1507</radius><length>4.6318</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0076_col">
+          <pose>3.8317 -12.9098 2.1137 0.0 0.0 6.06432</pose>
+          <geometry><cylinder><radius>0.1487</radius><length>4.4275</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0076_vis">
+          <pose>3.8317 -12.9098 2.1137 0.0 0.0 6.06432</pose>
+          <geometry><cylinder><radius>0.1487</radius><length>4.4275</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0077_col">
+          <pose>3.9504 -34.1415 2.2183 0.14231 -0.26601 6.17725</pose>
+          <geometry><cylinder><radius>0.1933</radius><length>4.8548</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0077_vis">
+          <pose>3.9504 -34.1415 2.2183 0.14231 -0.26601 6.17725</pose>
+          <geometry><cylinder><radius>0.1933</radius><length>4.8548</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0078_col">
+          <pose>4.1978 -30.8655 2.3876 0.0 0.0 2.51856</pose>
+          <geometry><cylinder><radius>0.1318</radius><length>4.9751</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0078_vis">
+          <pose>4.1978 -30.8655 2.3876 0.0 0.0 2.51856</pose>
+          <geometry><cylinder><radius>0.1318</radius><length>4.9751</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0079_col">
+          <pose>-7.7972 54.313 2.0905 0.0 0.0 2.27769</pose>
+          <geometry><cylinder><radius>0.2366</radius><length>4.381</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0079_vis">
+          <pose>-7.7972 54.313 2.0905 0.0 0.0 2.27769</pose>
+          <geometry><cylinder><radius>0.2366</radius><length>4.381</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0080_col">
+          <pose>6.1426 14.6595 2.4057 0.0 0.0 3.74142</pose>
+          <geometry><cylinder><radius>0.2214</radius><length>5.0113</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0080_vis">
+          <pose>6.1426 14.6595 2.4057 0.0 0.0 3.74142</pose>
+          <geometry><cylinder><radius>0.2214</radius><length>5.0113</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0081_col">
+          <pose>-1.8068 7.7489 2.0144 0.06541 0.20353 5.2372</pose>
+          <geometry><cylinder><radius>0.1244</radius><length>4.3271</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0081_vis">
+          <pose>-1.8068 7.7489 2.0144 0.06541 0.20353 5.2372</pose>
+          <geometry><cylinder><radius>0.1244</radius><length>4.3271</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0082_col">
+          <pose>-3.2961 -51.0388 2.3349 -0.16823 -0.19372 0.84762</pose>
+          <geometry><cylinder><radius>0.1408</radius><length>5.0338</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0082_vis">
+          <pose>-3.2961 -51.0388 2.3349 -0.16823 -0.19372 0.84762</pose>
+          <geometry><cylinder><radius>0.1408</radius><length>5.0338</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0083_col">
+          <pose>-1.9975 28.9038 2.2 0.0 0.0 3.82411</pose>
+          <geometry><cylinder><radius>0.1309</radius><length>4.5999</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0083_vis">
+          <pose>-1.9975 28.9038 2.2 0.0 0.0 3.82411</pose>
+          <geometry><cylinder><radius>0.1309</radius><length>4.5999</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0084_col">
+          <pose>9.3817 -0.2676 2.4212 0.0 0.0 2.72243</pose>
+          <geometry><cylinder><radius>0.2181</radius><length>5.0423</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0084_vis">
+          <pose>9.3817 -0.2676 2.4212 0.0 0.0 2.72243</pose>
+          <geometry><cylinder><radius>0.2181</radius><length>5.0423</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0085_col">
+          <pose>-0.5163 27.9067 2.2968 0.0 0.0 3.83448</pose>
+          <geometry><cylinder><radius>0.1513</radius><length>4.7936</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0085_vis">
+          <pose>-0.5163 27.9067 2.2968 0.0 0.0 3.83448</pose>
+          <geometry><cylinder><radius>0.1513</radius><length>4.7936</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0086_col">
+          <pose>8.0616 15.8776 2.4145 -0.02865 -0.13407 5.35723</pose>
+          <geometry><cylinder><radius>0.2161</radius><length>5.0767</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0086_vis">
+          <pose>8.0616 15.8776 2.4145 -0.02865 -0.13407 5.35723</pose>
+          <geometry><cylinder><radius>0.2161</radius><length>5.0767</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0087_col">
+          <pose>2.6707 39.311 2.2474 0.10235 0.30205 0.26954</pose>
+          <geometry><cylinder><radius>0.1938</radius><length>4.9434</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0087_vis">
+          <pose>2.6707 39.311 2.2474 0.10235 0.30205 0.26954</pose>
+          <geometry><cylinder><radius>0.1938</radius><length>4.9434</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0088_col">
+          <pose>9.0592 -51.2056 2.0785 -0.00397 0.16185 1.28156</pose>
+          <geometry><cylinder><radius>0.2381</radius><length>4.4148</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0088_vis">
+          <pose>9.0592 -51.2056 2.0785 -0.00397 0.16185 1.28156</pose>
+          <geometry><cylinder><radius>0.2381</radius><length>4.4148</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0089_col">
+          <pose>-4.8846 -27.5797 2.1946 0.0 0.0 1.17209</pose>
+          <geometry><cylinder><radius>0.2351</radius><length>4.5892</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0089_vis">
+          <pose>-4.8846 -27.5797 2.1946 0.0 0.0 1.17209</pose>
+          <geometry><cylinder><radius>0.2351</radius><length>4.5892</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0090_col">
+          <pose>-8.634 -3.2255 2.1306 0.0 0.0 0.62644</pose>
+          <geometry><cylinder><radius>0.1808</radius><length>4.4613</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0090_vis">
+          <pose>-8.634 -3.2255 2.1306 0.0 0.0 0.62644</pose>
+          <geometry><cylinder><radius>0.1808</radius><length>4.4613</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0091_col">
+          <pose>6.8207 -8.221 2.3762 0.0 0.0 6.15445</pose>
+          <geometry><cylinder><radius>0.1487</radius><length>4.9524</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0091_vis">
+          <pose>6.8207 -8.221 2.3762 0.0 0.0 6.15445</pose>
+          <geometry><cylinder><radius>0.1487</radius><length>4.9524</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0092_col">
+          <pose>4.1421 52.3371 2.0452 0.0 0.0 2.3161</pose>
+          <geometry><cylinder><radius>0.1455</radius><length>4.2905</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0092_vis">
+          <pose>4.1421 52.3371 2.0452 0.0 0.0 2.3161</pose>
+          <geometry><cylinder><radius>0.1455</radius><length>4.2905</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0093_col">
+          <pose>-7.9051 -26.0723 2.1689 0.0 0.0 2.09067</pose>
+          <geometry><cylinder><radius>0.1307</radius><length>4.5377</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0093_vis">
+          <pose>-7.9051 -26.0723 2.1689 0.0 0.0 2.09067</pose>
+          <geometry><cylinder><radius>0.1307</radius><length>4.5377</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0094_col">
+          <pose>-6.3429 52.3999 2.4018 0.0 0.0 2.76078</pose>
+          <geometry><cylinder><radius>0.1828</radius><length>5.0035</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0094_vis">
+          <pose>-6.3429 52.3999 2.4018 0.0 0.0 2.76078</pose>
+          <geometry><cylinder><radius>0.1828</radius><length>5.0035</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0095_col">
+          <pose>-5.4206 -15.9348 2.1668 -0.29145 0.058 1.28179</pose>
+          <geometry><cylinder><radius>0.235</radius><length>4.7411</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0095_vis">
+          <pose>-5.4206 -15.9348 2.1668 -0.29145 0.058 1.28179</pose>
+          <geometry><cylinder><radius>0.235</radius><length>4.7411</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0096_col">
+          <pose>-6.8309 26.3233 2.4312 0.0 0.0 1.40617</pose>
+          <geometry><cylinder><radius>0.1577</radius><length>5.0623</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0096_vis">
+          <pose>-6.8309 26.3233 2.4312 0.0 0.0 1.40617</pose>
+          <geometry><cylinder><radius>0.1577</radius><length>5.0623</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0097_col">
+          <pose>-8.9418 0.1802 2.2901 0.0 0.0 2.36066</pose>
+          <geometry><cylinder><radius>0.1297</radius><length>4.7803</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0097_vis">
+          <pose>-8.9418 0.1802 2.2901 0.0 0.0 2.36066</pose>
+          <geometry><cylinder><radius>0.1297</radius><length>4.7803</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0098_col">
+          <pose>-2.939 -40.6912 2.4217 0.0 0.0 3.80089</pose>
+          <geometry><cylinder><radius>0.23</radius><length>5.0433</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0098_vis">
+          <pose>-2.939 -40.6912 2.4217 0.0 0.0 3.80089</pose>
+          <geometry><cylinder><radius>0.23</radius><length>5.0433</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0099_col">
+          <pose>7.1858 -50.8639 2.2671 0.15262 -0.06146 3.34257</pose>
+          <geometry><cylinder><radius>0.1408</radius><length>4.799</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0099_vis">
+          <pose>7.1858 -50.8639 2.2671 0.15262 -0.06146 3.34257</pose>
+          <geometry><cylinder><radius>0.1408</radius><length>4.799</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0100_col">
+          <pose>3.7963 36.8205 2.4925 0.0 0.0 0.15759</pose>
+          <geometry><cylinder><radius>0.2283</radius><length>5.185</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0100_vis">
+          <pose>3.7963 36.8205 2.4925 0.0 0.0 0.15759</pose>
+          <geometry><cylinder><radius>0.2283</radius><length>5.185</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0101_col">
+          <pose>5.2289 43.8351 2.4403 0.0 0.0 2.74598</pose>
+          <geometry><cylinder><radius>0.1381</radius><length>5.0806</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0101_vis">
+          <pose>5.2289 43.8351 2.4403 0.0 0.0 2.74598</pose>
+          <geometry><cylinder><radius>0.1381</radius><length>5.0806</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0102_col">
+          <pose>-6.9769 45.5708 2.3364 0.0 0.0 4.94276</pose>
+          <geometry><cylinder><radius>0.2176</radius><length>4.8727</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0102_vis">
+          <pose>-6.9769 45.5708 2.3364 0.0 0.0 4.94276</pose>
+          <geometry><cylinder><radius>0.2176</radius><length>4.8727</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0103_col">
+          <pose>-4.841 2.1392 2.3526 -0.17069 0.11616 4.69953</pose>
+          <geometry><cylinder><radius>0.1239</radius><length>5.0114</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0103_vis">
+          <pose>-4.841 2.1392 2.3526 -0.17069 0.11616 4.69953</pose>
+          <geometry><cylinder><radius>0.1239</radius><length>5.0114</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0104_col">
+          <pose>0.6431 -28.3401 2.1004 0.0 0.0 1.70127</pose>
+          <geometry><cylinder><radius>0.1835</radius><length>4.4008</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0104_vis">
+          <pose>0.6431 -28.3401 2.1004 0.0 0.0 1.70127</pose>
+          <geometry><cylinder><radius>0.1835</radius><length>4.4008</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0105_col">
+          <pose>7.0695 -9.4543 2.2993 0.19685 -0.01569 6.22465</pose>
+          <geometry><cylinder><radius>0.1624</radius><length>4.8938</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0105_vis">
+          <pose>7.0695 -9.4543 2.2993 0.19685 -0.01569 6.22465</pose>
+          <geometry><cylinder><radius>0.1624</radius><length>4.8938</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0106_col">
+          <pose>3.735 -54.0628 2.4073 0.0 0.0 4.15635</pose>
+          <geometry><cylinder><radius>0.1434</radius><length>5.0146</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0106_vis">
+          <pose>3.735 -54.0628 2.4073 0.0 0.0 4.15635</pose>
+          <geometry><cylinder><radius>0.1434</radius><length>5.0146</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0107_col">
+          <pose>-4.1542 -49.842 1.9635 -0.16067 -0.24188 0.72385</pose>
+          <geometry><cylinder><radius>0.1457</radius><length>4.3062</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0107_vis">
+          <pose>-4.1542 -49.842 1.9635 -0.16067 -0.24188 0.72385</pose>
+          <geometry><cylinder><radius>0.1457</radius><length>4.3062</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0108_col">
+          <pose>-4.5013 14.1821 2.1413 -0.14641 -0.04773 4.55234</pose>
+          <geometry><cylinder><radius>0.2163</radius><length>4.5362</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0108_vis">
+          <pose>-4.5013 14.1821 2.1413 -0.14641 -0.04773 4.55234</pose>
+          <geometry><cylinder><radius>0.2163</radius><length>4.5362</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0109_col">
+          <pose>8.0604 38.6955 2.0578 0.0 0.0 5.40784</pose>
+          <geometry><cylinder><radius>0.1767</radius><length>4.3156</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0109_vis">
+          <pose>8.0604 38.6955 2.0578 0.0 0.0 5.40784</pose>
+          <geometry><cylinder><radius>0.1767</radius><length>4.3156</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0110_col">
+          <pose>9.2694 -8.9343 2.4799 0.0 0.0 0.30868</pose>
+          <geometry><cylinder><radius>0.1545</radius><length>5.1598</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0110_vis">
+          <pose>9.2694 -8.9343 2.4799 0.0 0.0 0.30868</pose>
+          <geometry><cylinder><radius>0.1545</radius><length>5.1598</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0111_col">
+          <pose>4.5216 41.8409 2.042 0.08377 -0.09268 4.09262</pose>
+          <geometry><cylinder><radius>0.184</radius><length>4.3177</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0111_vis">
+          <pose>4.5216 41.8409 2.042 0.08377 -0.09268 4.09262</pose>
+          <geometry><cylinder><radius>0.184</radius><length>4.3177</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0112_col">
+          <pose>0.5377 -36.3018 2.0235 0.0 0.0 5.19628</pose>
+          <geometry><cylinder><radius>0.2252</radius><length>4.247</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0112_vis">
+          <pose>0.5377 -36.3018 2.0235 0.0 0.0 5.19628</pose>
+          <geometry><cylinder><radius>0.2252</radius><length>4.247</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0113_col">
+          <pose>-0.636 -27.1677 2.3032 0.0 0.0 3.26061</pose>
+          <geometry><cylinder><radius>0.1732</radius><length>4.8064</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0113_vis">
+          <pose>-0.636 -27.1677 2.3032 0.0 0.0 3.26061</pose>
+          <geometry><cylinder><radius>0.1732</radius><length>4.8064</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0114_col">
+          <pose>4.7471 -29.8419 2.1537 0.01272 0.13858 0.60861</pose>
+          <geometry><cylinder><radius>0.185</radius><length>4.5514</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0114_vis">
+          <pose>4.7471 -29.8419 2.1537 0.01272 0.13858 0.60861</pose>
+          <geometry><cylinder><radius>0.185</radius><length>4.5514</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0115_col">
+          <pose>7.9222 49.7965 2.2428 0.0 0.0 4.13823</pose>
+          <geometry><cylinder><radius>0.1923</radius><length>4.6855</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0115_vis">
+          <pose>7.9222 49.7965 2.2428 0.0 0.0 4.13823</pose>
+          <geometry><cylinder><radius>0.1923</radius><length>4.6855</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0116_col">
+          <pose>-3.8766 32.0988 2.3385 0.0 0.0 4.16488</pose>
+          <geometry><cylinder><radius>0.1361</radius><length>4.8771</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0116_vis">
+          <pose>-3.8766 32.0988 2.3385 0.0 0.0 4.16488</pose>
+          <geometry><cylinder><radius>0.1361</radius><length>4.8771</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0117_col">
+          <pose>-6.9075 -6.2156 2.2916 0.0 0.0 5.60408</pose>
+          <geometry><cylinder><radius>0.1409</radius><length>4.7832</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0117_vis">
+          <pose>-6.9075 -6.2156 2.2916 0.0 0.0 5.60408</pose>
+          <geometry><cylinder><radius>0.1409</radius><length>4.7832</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0118_col">
+          <pose>2.246 -50.4444 2.3286 0.0 0.0 3.10882</pose>
+          <geometry><cylinder><radius>0.1368</radius><length>4.8572</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0118_vis">
+          <pose>2.246 -50.4444 2.3286 0.0 0.0 3.10882</pose>
+          <geometry><cylinder><radius>0.1368</radius><length>4.8572</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0119_col">
+          <pose>2.2586 -26.6066 2.302 0.18132 -0.10872 4.20792</pose>
+          <geometry><cylinder><radius>0.1577</radius><length>4.913</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0119_vis">
+          <pose>2.2586 -26.6066 2.302 0.18132 -0.10872 4.20792</pose>
+          <geometry><cylinder><radius>0.1577</radius><length>4.913</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0120_col">
+          <pose>-0.1801 44.9185 2.042 0.0 0.0 2.42159</pose>
+          <geometry><cylinder><radius>0.199</radius><length>4.284</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0120_vis">
+          <pose>-0.1801 44.9185 2.042 0.0 0.0 2.42159</pose>
+          <geometry><cylinder><radius>0.199</radius><length>4.284</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0121_col">
+          <pose>7.3628 16.8803 2.0579 0.0 0.0 1.9198</pose>
+          <geometry><cylinder><radius>0.193</radius><length>4.3159</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0121_vis">
+          <pose>7.3628 16.8803 2.0579 0.0 0.0 1.9198</pose>
+          <geometry><cylinder><radius>0.193</radius><length>4.3159</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0122_col">
+          <pose>7.4562 42.7161 2.2041 0.0 0.0 5.37099</pose>
+          <geometry><cylinder><radius>0.1411</radius><length>4.6082</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0122_vis">
+          <pose>7.4562 42.7161 2.2041 0.0 0.0 5.37099</pose>
+          <geometry><cylinder><radius>0.1411</radius><length>4.6082</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0123_col">
+          <pose>-8.0669 35.0358 2.1302 -0.28048 0.24839 0.68013</pose>
+          <geometry><cylinder><radius>0.1676</radius><length>4.7888</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0123_vis">
+          <pose>-8.0669 35.0358 2.1302 -0.28048 0.24839 0.68013</pose>
+          <geometry><cylinder><radius>0.1676</radius><length>4.7888</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0124_col">
+          <pose>-1.6771 25.3856 2.4538 0.0 0.0 1.98153</pose>
+          <geometry><cylinder><radius>0.1728</radius><length>5.1076</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0124_vis">
+          <pose>-1.6771 25.3856 2.4538 0.0 0.0 1.98153</pose>
+          <geometry><cylinder><radius>0.1728</radius><length>5.1076</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0125_col">
+          <pose>8.3304 -6.9461 2.4434 0.0 0.0 6.157</pose>
+          <geometry><cylinder><radius>0.2227</radius><length>5.0867</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0125_vis">
+          <pose>8.3304 -6.9461 2.4434 0.0 0.0 6.157</pose>
+          <geometry><cylinder><radius>0.2227</radius><length>5.0867</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0126_col">
+          <pose>7.845 -28.8967 2.2683 0.0 0.0 2.31273</pose>
+          <geometry><cylinder><radius>0.2254</radius><length>4.7366</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0126_vis">
+          <pose>7.845 -28.8967 2.2683 0.0 0.0 2.31273</pose>
+          <geometry><cylinder><radius>0.2254</radius><length>4.7366</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0127_col">
+          <pose>6.7548 28.5834 2.3176 0.0 0.0 0.55115</pose>
+          <geometry><cylinder><radius>0.2009</radius><length>4.8352</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0127_vis">
+          <pose>6.7548 28.5834 2.3176 0.0 0.0 0.55115</pose>
+          <geometry><cylinder><radius>0.2009</radius><length>4.8352</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0128_col">
+          <pose>-3.4221 -48.8193 2.1131 0.0 0.0 5.90827</pose>
+          <geometry><cylinder><radius>0.1813</radius><length>4.4262</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0128_vis">
+          <pose>-3.4221 -48.8193 2.1131 0.0 0.0 5.90827</pose>
+          <geometry><cylinder><radius>0.1813</radius><length>4.4262</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0129_col">
+          <pose>1.4992 2.8875 2.4451 0.0 0.0 2.02281</pose>
+          <geometry><cylinder><radius>0.1813</radius><length>5.0902</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0129_vis">
+          <pose>1.4992 2.8875 2.4451 0.0 0.0 2.02281</pose>
+          <geometry><cylinder><radius>0.1813</radius><length>5.0902</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0130_col">
+          <pose>3.4944 -29.325 2.1574 0.0 0.0 6.24816</pose>
+          <geometry><cylinder><radius>0.1421</radius><length>4.5148</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0130_vis">
+          <pose>3.4944 -29.325 2.1574 0.0 0.0 6.24816</pose>
+          <geometry><cylinder><radius>0.1421</radius><length>4.5148</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0131_col">
+          <pose>-6.2909 24.698 1.9916 -0.02158 -0.17615 5.0146</pose>
+          <geometry><cylinder><radius>0.1885</radius><length>4.25</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0131_vis">
+          <pose>-6.2909 24.698 1.9916 -0.02158 -0.17615 5.0146</pose>
+          <geometry><cylinder><radius>0.1885</radius><length>4.25</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0132_col">
+          <pose>-5.8792 -23.8121 2.0256 0.0 0.0 5.17724</pose>
+          <geometry><cylinder><radius>0.1409</radius><length>4.2512</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0132_vis">
+          <pose>-5.8792 -23.8121 2.0256 0.0 0.0 5.17724</pose>
+          <geometry><cylinder><radius>0.1409</radius><length>4.2512</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0133_col">
+          <pose>3.1497 54.175 2.0749 0.0 0.0 4.08506</pose>
+          <geometry><cylinder><radius>0.161</radius><length>4.3499</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0133_vis">
+          <pose>3.1497 54.175 2.0749 0.0 0.0 4.08506</pose>
+          <geometry><cylinder><radius>0.161</radius><length>4.3499</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0134_col">
+          <pose>-0.0985 31.9474 2.2462 -0.21406 0.15783 2.93622</pose>
+          <geometry><cylinder><radius>0.1818</radius><length>4.8624</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0134_vis">
+          <pose>-0.0985 31.9474 2.2462 -0.21406 0.15783 2.93622</pose>
+          <geometry><cylinder><radius>0.1818</radius><length>4.8624</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0135_col">
+          <pose>-4.6833 40.6799 2.1738 -0.17059 -0.20597 3.68189</pose>
+          <geometry><cylinder><radius>0.2081</radius><length>4.7141</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0135_vis">
+          <pose>-4.6833 40.6799 2.1738 -0.17059 -0.20597 3.68189</pose>
+          <geometry><cylinder><radius>0.2081</radius><length>4.7141</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0136_col">
+          <pose>0.4855 -4.5669 1.9954 0.0135 0.27374 0.25227</pose>
+          <geometry><cylinder><radius>0.171</radius><length>4.3533</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0136_vis">
+          <pose>0.4855 -4.5669 1.9954 0.0135 0.27374 0.25227</pose>
+          <geometry><cylinder><radius>0.171</radius><length>4.3533</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0137_col">
+          <pose>2.7104 -51.7121 2.4136 0.0 0.0 0.27588</pose>
+          <geometry><cylinder><radius>0.1823</radius><length>5.0271</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0137_vis">
+          <pose>2.7104 -51.7121 2.4136 0.0 0.0 0.27588</pose>
+          <geometry><cylinder><radius>0.1823</radius><length>5.0271</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0138_col">
+          <pose>8.8197 47.2264 2.2388 0.0 0.0 3.94427</pose>
+          <geometry><cylinder><radius>0.1545</radius><length>4.6776</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0138_vis">
+          <pose>8.8197 47.2264 2.2388 0.0 0.0 3.94427</pose>
+          <geometry><cylinder><radius>0.1545</radius><length>4.6776</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0139_col">
+          <pose>-7.2127 15.4701 2.3841 0.0 0.0 2.61924</pose>
+          <geometry><cylinder><radius>0.1283</radius><length>4.9682</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0139_vis">
+          <pose>-7.2127 15.4701 2.3841 0.0 0.0 2.61924</pose>
+          <geometry><cylinder><radius>0.1283</radius><length>4.9682</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0140_col">
+          <pose>-2.9109 -53.133 2.122 0.0 0.0 2.50635</pose>
+          <geometry><cylinder><radius>0.1578</radius><length>4.444</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0140_vis">
+          <pose>-2.9109 -53.133 2.122 0.0 0.0 2.50635</pose>
+          <geometry><cylinder><radius>0.1578</radius><length>4.444</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0141_col">
+          <pose>-8.8856 40.1806 2.4557 -0.01935 -0.16489 0.80205</pose>
+          <geometry><cylinder><radius>0.2337</radius><length>5.1826</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0141_vis">
+          <pose>-8.8856 40.1806 2.4557 -0.01935 -0.16489 0.80205</pose>
+          <geometry><cylinder><radius>0.2337</radius><length>5.1826</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0142_col">
+          <pose>-7.4411 4.6623 2.3986 -0.22068 -0.00869 4.0839</pose>
+          <geometry><cylinder><radius>0.139</radius><length>5.1216</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0142_vis">
+          <pose>-7.4411 4.6623 2.3986 -0.22068 -0.00869 4.0839</pose>
+          <geometry><cylinder><radius>0.139</radius><length>5.1216</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0143_col">
+          <pose>-1.1049 -39.8529 2.0432 0.0 0.0 3.91791</pose>
+          <geometry><cylinder><radius>0.1289</radius><length>4.2865</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0143_vis">
+          <pose>-1.1049 -39.8529 2.0432 0.0 0.0 3.91791</pose>
+          <geometry><cylinder><radius>0.1289</radius><length>4.2865</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0144_col">
+          <pose>-9.2305 53.2953 2.4087 0.0 0.0 0.29398</pose>
+          <geometry><cylinder><radius>0.2078</radius><length>5.0173</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0144_vis">
+          <pose>-9.2305 53.2953 2.4087 0.0 0.0 0.29398</pose>
+          <geometry><cylinder><radius>0.2078</radius><length>5.0173</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0145_col">
+          <pose>-8.1824 -50.252 2.0044 -0.01295 -0.2754 4.54486</pose>
+          <geometry><cylinder><radius>0.1739</radius><length>4.3739</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0145_vis">
+          <pose>-8.1824 -50.252 2.0044 -0.01295 -0.2754 4.54486</pose>
+          <geometry><cylinder><radius>0.1739</radius><length>4.3739</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0146_col">
+          <pose>-7.5824 34.1276 2.1176 -0.08161 -0.30149 3.34086</pose>
+          <geometry><cylinder><radius>0.1999</radius><length>4.6601</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0146_vis">
+          <pose>-7.5824 34.1276 2.1176 -0.08161 -0.30149 3.34086</pose>
+          <geometry><cylinder><radius>0.1999</radius><length>4.6601</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0147_col">
+          <pose>7.9856 3.0553 2.2874 0.13922 0.11075 2.90686</pose>
+          <geometry><cylinder><radius>0.1935</radius><length>4.8512</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0147_vis">
+          <pose>7.9856 3.0553 2.2874 0.13922 0.11075 2.90686</pose>
+          <geometry><cylinder><radius>0.1935</radius><length>4.8512</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0148_col">
+          <pose>4.301 -14.0648 2.3887 0.0 0.0 4.69696</pose>
+          <geometry><cylinder><radius>0.1448</radius><length>4.9774</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0148_vis">
+          <pose>4.301 -14.0648 2.3887 0.0 0.0 4.69696</pose>
+          <geometry><cylinder><radius>0.1448</radius><length>4.9774</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0149_col">
+          <pose>-5.7013 -49.106 2.4521 0.0 0.0 2.74565</pose>
+          <geometry><cylinder><radius>0.1979</radius><length>5.1041</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0149_vis">
+          <pose>-5.7013 -49.106 2.4521 0.0 0.0 2.74565</pose>
+          <geometry><cylinder><radius>0.1979</radius><length>5.1041</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0150_col">
+          <pose>-6.969 -47.8981 2.0166 0.0 0.0 1.74956</pose>
+          <geometry><cylinder><radius>0.1296</radius><length>4.2332</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0150_vis">
+          <pose>-6.969 -47.8981 2.0166 0.0 0.0 1.74956</pose>
+          <geometry><cylinder><radius>0.1296</radius><length>4.2332</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0151_col">
+          <pose>-6.4086 -4.432 2.0146 0.0 0.0 0.13463</pose>
+          <geometry><cylinder><radius>0.1818</radius><length>4.2292</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0151_vis">
+          <pose>-6.4086 -4.432 2.0146 0.0 0.0 0.13463</pose>
+          <geometry><cylinder><radius>0.1818</radius><length>4.2292</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0152_col">
+          <pose>-6.5571 -29.5815 2.4436 0.0 0.0 5.01131</pose>
+          <geometry><cylinder><radius>0.137</radius><length>5.0872</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0152_vis">
+          <pose>-6.5571 -29.5815 2.4436 0.0 0.0 5.01131</pose>
+          <geometry><cylinder><radius>0.137</radius><length>5.0872</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0153_col">
+          <pose>4.501 24.5054 2.4273 0.0 0.0 1.72945</pose>
+          <geometry><cylinder><radius>0.1953</radius><length>5.0546</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0153_vis">
+          <pose>4.501 24.5054 2.4273 0.0 0.0 1.72945</pose>
+          <geometry><cylinder><radius>0.1953</radius><length>5.0546</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0154_col">
+          <pose>-3.7779 22.3428 2.1048 0.0 0.0 5.41025</pose>
+          <geometry><cylinder><radius>0.2235</radius><length>4.4097</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0154_vis">
+          <pose>-3.7779 22.3428 2.1048 0.0 0.0 5.41025</pose>
+          <geometry><cylinder><radius>0.2235</radius><length>4.4097</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0155_col">
+          <pose>8.0148 -2.9731 2.1432 0.20594 0.07583 0.67944</pose>
+          <geometry><cylinder><radius>0.1452</radius><length>4.5965</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0155_vis">
+          <pose>8.0148 -2.9731 2.1432 0.20594 0.07583 0.67944</pose>
+          <geometry><cylinder><radius>0.1452</radius><length>4.5965</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0156_col">
+          <pose>4.1663 -28.4515 2.3968 0.0 0.0 0.34059</pose>
+          <geometry><cylinder><radius>0.2206</radius><length>4.9936</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0156_vis">
+          <pose>4.1663 -28.4515 2.3968 0.0 0.0 0.34059</pose>
+          <geometry><cylinder><radius>0.2206</radius><length>4.9936</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0157_col">
+          <pose>-0.915 -53.8706 2.0679 0.0 0.0 2.53242</pose>
+          <geometry><cylinder><radius>0.1908</radius><length>4.3358</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0157_vis">
+          <pose>-0.915 -53.8706 2.0679 0.0 0.0 2.53242</pose>
+          <geometry><cylinder><radius>0.1908</radius><length>4.3358</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0158_col">
+          <pose>-6.0853 26.8356 2.2368 0.0 0.0 2.14207</pose>
+          <geometry><cylinder><radius>0.1548</radius><length>4.6736</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0158_vis">
+          <pose>-6.0853 26.8356 2.2368 0.0 0.0 2.14207</pose>
+          <geometry><cylinder><radius>0.1548</radius><length>4.6736</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0159_col">
+          <pose>1.7225 27.0365 2.1298 -0.1511 0.31666 5.12263</pose>
+          <geometry><cylinder><radius>0.1624</radius><length>4.747</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0159_vis">
+          <pose>1.7225 27.0365 2.1298 -0.1511 0.31666 5.12263</pose>
+          <geometry><cylinder><radius>0.1624</radius><length>4.747</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0160_col">
+          <pose>6.7531 -32.6589 2.2225 -0.14162 0.00968 3.52487</pose>
+          <geometry><cylinder><radius>0.148</radius><length>4.6921</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0160_vis">
+          <pose>6.7531 -32.6589 2.2225 -0.14162 0.00968 3.52487</pose>
+          <geometry><cylinder><radius>0.148</radius><length>4.6921</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0161_col">
+          <pose>8.301 28.2143 2.2898 0.0 0.0 2.50738</pose>
+          <geometry><cylinder><radius>0.1303</radius><length>4.7797</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0161_vis">
+          <pose>8.301 28.2143 2.2898 0.0 0.0 2.50738</pose>
+          <geometry><cylinder><radius>0.1303</radius><length>4.7797</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0162_col">
+          <pose>-2.5044 -45.6833 2.0608 0.0 0.0 5.96228</pose>
+          <geometry><cylinder><radius>0.1834</radius><length>4.3216</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0162_vis">
+          <pose>-2.5044 -45.6833 2.0608 0.0 0.0 5.96228</pose>
+          <geometry><cylinder><radius>0.1834</radius><length>4.3216</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0163_col">
+          <pose>3.1273 24.5857 2.3192 0.10748 0.22191 0.18687</pose>
+          <geometry><cylinder><radius>0.1475</radius><length>4.9888</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0163_vis">
+          <pose>3.1273 24.5857 2.3192 0.10748 0.22191 0.18687</pose>
+          <geometry><cylinder><radius>0.1475</radius><length>4.9888</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0164_col">
+          <pose>-2.9819 44.3154 1.9883 -0.0142 -0.14757 0.61254</pose>
+          <geometry><cylinder><radius>0.1468</radius><length>4.2228</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0164_vis">
+          <pose>-2.9819 44.3154 1.9883 -0.0142 -0.14757 0.61254</pose>
+          <geometry><cylinder><radius>0.1468</radius><length>4.2228</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0165_col">
+          <pose>-7.2499 -34.0258 2.3388 0.1284 -0.20345 2.32313</pose>
+          <geometry><cylinder><radius>0.1493</radius><length>5.0216</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0165_vis">
+          <pose>-7.2499 -34.0258 2.3388 0.1284 -0.20345 2.32313</pose>
+          <geometry><cylinder><radius>0.1493</radius><length>5.0216</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0166_col">
+          <pose>6.5219 42.7176 2.4595 0.0 0.0 5.18184</pose>
+          <geometry><cylinder><radius>0.2325</radius><length>5.119</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0166_vis">
+          <pose>6.5219 42.7176 2.4595 0.0 0.0 5.18184</pose>
+          <geometry><cylinder><radius>0.2325</radius><length>5.119</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0167_col">
+          <pose>6.96 44.3528 2.2576 0.0 0.0 0.78337</pose>
+          <geometry><cylinder><radius>0.1735</radius><length>4.7153</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0167_vis">
+          <pose>6.96 44.3528 2.2576 0.0 0.0 0.78337</pose>
+          <geometry><cylinder><radius>0.1735</radius><length>4.7153</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0168_col">
+          <pose>-3.9784 -31.7986 2.2173 0.0 0.0 3.65659</pose>
+          <geometry><cylinder><radius>0.1228</radius><length>4.6346</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0168_vis">
+          <pose>-3.9784 -31.7986 2.2173 0.0 0.0 3.65659</pose>
+          <geometry><cylinder><radius>0.1228</radius><length>4.6346</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0169_col">
+          <pose>-1.5394 -47.3361 2.4169 0.0 0.0 3.92116</pose>
+          <geometry><cylinder><radius>0.2299</radius><length>5.0338</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0169_vis">
+          <pose>-1.5394 -47.3361 2.4169 0.0 0.0 3.92116</pose>
+          <geometry><cylinder><radius>0.2299</radius><length>5.0338</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0170_col">
+          <pose>-4.6075 -54.394 2.3655 0.0 0.0 5.83528</pose>
+          <geometry><cylinder><radius>0.209</radius><length>4.9309</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0170_vis">
+          <pose>-4.6075 -54.394 2.3655 0.0 0.0 5.83528</pose>
+          <geometry><cylinder><radius>0.209</radius><length>4.9309</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0171_col">
+          <pose>0.2644 46.6203 2.1332 -0.32714 0.03133 2.1008</pose>
+          <geometry><cylinder><radius>0.2289</radius><length>4.7189</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0171_vis">
+          <pose>0.2644 46.6203 2.1332 -0.32714 0.03133 2.1008</pose>
+          <geometry><cylinder><radius>0.2289</radius><length>4.7189</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0172_col">
+          <pose>-7.2733 -34.8742 2.3921 0.0 0.0 3.87088</pose>
+          <geometry><cylinder><radius>0.1432</radius><length>4.9842</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0172_vis">
+          <pose>-7.2733 -34.8742 2.3921 0.0 0.0 3.87088</pose>
+          <geometry><cylinder><radius>0.1432</radius><length>4.9842</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0173_col">
+          <pose>3.4763 49.135 2.2115 0.17481 0.17723 0.4803</pose>
+          <geometry><cylinder><radius>0.1635</radius><length>4.7692</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0173_vis">
+          <pose>3.4763 49.135 2.2115 0.17481 0.17723 0.4803</pose>
+          <geometry><cylinder><radius>0.1635</radius><length>4.7692</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0174_col">
+          <pose>-4.8032 53.3091 2.3789 -0.17231 -0.01275 5.16108</pose>
+          <geometry><cylinder><radius>0.2379</radius><length>5.0328</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0174_vis">
+          <pose>-4.8032 53.3091 2.3789 -0.17231 -0.01275 5.16108</pose>
+          <geometry><cylinder><radius>0.2379</radius><length>5.0328</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0175_col">
+          <pose>-0.8493 46.487 2.3254 0.0 0.0 3.61491</pose>
+          <geometry><cylinder><radius>0.1278</radius><length>4.8508</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0175_vis">
+          <pose>-0.8493 46.487 2.3254 0.0 0.0 3.61491</pose>
+          <geometry><cylinder><radius>0.1278</radius><length>4.8508</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0176_col">
+          <pose>9.5568 -43.3111 2.2759 0.0 0.0 4.51715</pose>
+          <geometry><cylinder><radius>0.1514</radius><length>4.7517</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0176_vis">
+          <pose>9.5568 -43.3111 2.2759 0.0 0.0 4.51715</pose>
+          <geometry><cylinder><radius>0.1514</radius><length>4.7517</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0177_col">
+          <pose>-8.6436 -13.0899 2.0074 0.0 0.0 2.18714</pose>
+          <geometry><cylinder><radius>0.186</radius><length>4.2149</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0177_vis">
+          <pose>-8.6436 -13.0899 2.0074 0.0 0.0 2.18714</pose>
+          <geometry><cylinder><radius>0.186</radius><length>4.2149</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0178_col">
+          <pose>-6.2284 -21.8452 2.2286 0.0 0.0 1.40712</pose>
+          <geometry><cylinder><radius>0.1474</radius><length>4.6572</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0178_vis">
+          <pose>-6.2284 -21.8452 2.2286 0.0 0.0 1.40712</pose>
+          <geometry><cylinder><radius>0.1474</radius><length>4.6572</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0179_col">
+          <pose>1.6708 -37.9576 2.1852 0.0 0.0 4.66437</pose>
+          <geometry><cylinder><radius>0.1503</radius><length>4.5704</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0179_vis">
+          <pose>1.6708 -37.9576 2.1852 0.0 0.0 4.66437</pose>
+          <geometry><cylinder><radius>0.1503</radius><length>4.5704</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0180_col">
+          <pose>-5.1301 27.1879 2.2909 0.34045 0.10073 2.98426</pose>
+          <geometry><cylinder><radius>0.1704</radius><length>5.0987</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0180_vis">
+          <pose>-5.1301 27.1879 2.2909 0.34045 0.10073 2.98426</pose>
+          <geometry><cylinder><radius>0.1704</radius><length>5.0987</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0181_col">
+          <pose>-3.6371 -8.7067 2.1951 0.13589 -0.08748 4.0781</pose>
+          <geometry><cylinder><radius>0.1567</radius><length>4.6507</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0181_vis">
+          <pose>-3.6371 -8.7067 2.1951 0.13589 -0.08748 4.0781</pose>
+          <geometry><cylinder><radius>0.1567</radius><length>4.6507</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0182_col">
+          <pose>2.5487 49.4192 2.03 0.20639 -0.28144 3.15078</pose>
+          <geometry><cylinder><radius>0.1618</radius><length>4.5307</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0182_vis">
+          <pose>2.5487 49.4192 2.03 0.20639 -0.28144 3.15078</pose>
+          <geometry><cylinder><radius>0.1618</radius><length>4.5307</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0183_col">
+          <pose>8.3275 29.6109 2.4205 0.0 0.0 5.84979</pose>
+          <geometry><cylinder><radius>0.1951</radius><length>5.0409</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0183_vis">
+          <pose>8.3275 29.6109 2.4205 0.0 0.0 5.84979</pose>
+          <geometry><cylinder><radius>0.1951</radius><length>5.0409</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0184_col">
+          <pose>-7.1421 13.0947 2.3792 0.0 0.0 5.03754</pose>
+          <geometry><cylinder><radius>0.1546</radius><length>4.9584</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0184_vis">
+          <pose>-7.1421 13.0947 2.3792 0.0 0.0 5.03754</pose>
+          <geometry><cylinder><radius>0.1546</radius><length>4.9584</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0185_col">
+          <pose>-2.0282 -8.6505 2.222 0.0 0.0 2.16971</pose>
+          <geometry><cylinder><radius>0.1626</radius><length>4.644</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0185_vis">
+          <pose>-2.0282 -8.6505 2.222 0.0 0.0 2.16971</pose>
+          <geometry><cylinder><radius>0.1626</radius><length>4.644</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0186_col">
+          <pose>3.5207 40.5502 2.1863 0.0 0.0 0.89207</pose>
+          <geometry><cylinder><radius>0.2021</radius><length>4.5727</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0186_vis">
+          <pose>3.5207 40.5502 2.1863 0.0 0.0 0.89207</pose>
+          <geometry><cylinder><radius>0.2021</radius><length>4.5727</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0187_col">
+          <pose>-1.5052 26.2528 2.3487 0.0 0.0 2.00498</pose>
+          <geometry><cylinder><radius>0.1859</radius><length>4.8974</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0187_vis">
+          <pose>-1.5052 26.2528 2.3487 0.0 0.0 2.00498</pose>
+          <geometry><cylinder><radius>0.1859</radius><length>4.8974</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0188_col">
+          <pose>-0.825 43.7054 1.9246 0.09404 -0.27765 1.40319</pose>
+          <geometry><cylinder><radius>0.1245</radius><length>4.2292</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0188_vis">
+          <pose>-0.825 43.7054 1.9246 0.09404 -0.27765 1.40319</pose>
+          <geometry><cylinder><radius>0.1245</radius><length>4.2292</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0189_col">
+          <pose>-8.1047 -51.6987 2.1786 0.0 0.0 2.21426</pose>
+          <geometry><cylinder><radius>0.2106</radius><length>4.5572</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0189_vis">
+          <pose>-8.1047 -51.6987 2.1786 0.0 0.0 2.21426</pose>
+          <geometry><cylinder><radius>0.2106</radius><length>4.5572</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0190_col">
+          <pose>-0.2798 -0.2857 2.1713 0.0 0.0 0.75614</pose>
+          <geometry><cylinder><radius>0.156</radius><length>4.5426</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0190_vis">
+          <pose>-0.2798 -0.2857 2.1713 0.0 0.0 0.75614</pose>
+          <geometry><cylinder><radius>0.156</radius><length>4.5426</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0191_col">
+          <pose>8.572 7.195 2.2326 0.0 0.0 1.90569</pose>
+          <geometry><cylinder><radius>0.1202</radius><length>4.6652</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0191_vis">
+          <pose>8.572 7.195 2.2326 0.0 0.0 1.90569</pose>
+          <geometry><cylinder><radius>0.1202</radius><length>4.6652</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0192_col">
+          <pose>8.5792 2.076 2.2129 0.0 0.0 3.89506</pose>
+          <geometry><cylinder><radius>0.1224</radius><length>4.6259</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0192_vis">
+          <pose>8.5792 2.076 2.2129 0.0 0.0 3.89506</pose>
+          <geometry><cylinder><radius>0.1224</radius><length>4.6259</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0193_col">
+          <pose>8.8569 12.4308 2.0725 -0.11577 0.08221 0.78167</pose>
+          <geometry><cylinder><radius>0.2374</radius><length>4.389</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0193_vis">
+          <pose>8.8569 12.4308 2.0725 -0.11577 0.08221 0.78167</pose>
+          <geometry><cylinder><radius>0.2374</radius><length>4.389</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0194_col">
+          <pose>0.8239 -24.548 2.2189 0.0 0.0 3.04741</pose>
+          <geometry><cylinder><radius>0.1603</radius><length>4.6378</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0194_vis">
+          <pose>0.8239 -24.548 2.2189 0.0 0.0 3.04741</pose>
+          <geometry><cylinder><radius>0.1603</radius><length>4.6378</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0195_col">
+          <pose>1.7577 -0.1075 2.3392 -0.04709 -0.22834 1.40548</pose>
+          <geometry><cylinder><radius>0.218</radius><length>5.0141</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0195_vis">
+          <pose>1.7577 -0.1075 2.3392 -0.04709 -0.22834 1.40548</pose>
+          <geometry><cylinder><radius>0.218</radius><length>5.0141</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0196_col">
+          <pose>-8.395 -15.4941 2.3485 0.0 0.0 1.45215</pose>
+          <geometry><cylinder><radius>0.1687</radius><length>4.897</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0196_vis">
+          <pose>-8.395 -15.4941 2.3485 0.0 0.0 1.45215</pose>
+          <geometry><cylinder><radius>0.1687</radius><length>4.897</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0197_col">
+          <pose>-9.4828 14.1709 2.3957 0.0 0.0 3.4495</pose>
+          <geometry><cylinder><radius>0.1215</radius><length>4.9915</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0197_vis">
+          <pose>-9.4828 14.1709 2.3957 0.0 0.0 3.4495</pose>
+          <geometry><cylinder><radius>0.1215</radius><length>4.9915</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0198_col">
+          <pose>4.4497 37.9217 2.1296 -0.35367 -0.13167 1.09135</pose>
+          <geometry><cylinder><radius>0.1365</radius><length>4.7948</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0198_vis">
+          <pose>4.4497 37.9217 2.1296 -0.35367 -0.13167 1.09135</pose>
+          <geometry><cylinder><radius>0.1365</radius><length>4.7948</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0199_col">
+          <pose>7.1952 -19.6523 2.2596 0.0 0.0 0.2749</pose>
+          <geometry><cylinder><radius>0.1677</radius><length>4.7193</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0199_vis">
+          <pose>7.1952 -19.6523 2.2596 0.0 0.0 0.2749</pose>
+          <geometry><cylinder><radius>0.1677</radius><length>4.7193</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0200_col">
+          <pose>4.8943 -1.6944 2.4157 0.0 0.0 4.58951</pose>
+          <geometry><cylinder><radius>0.129</radius><length>5.0314</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0200_vis">
+          <pose>4.8943 -1.6944 2.4157 0.0 0.0 4.58951</pose>
+          <geometry><cylinder><radius>0.129</radius><length>5.0314</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0201_col">
+          <pose>-2.3095 -11.2819 2.3576 -0.24422 0.00745 0.7821</pose>
+          <geometry><cylinder><radius>0.1513</radius><length>5.0657</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0201_vis">
+          <pose>-2.3095 -11.2819 2.3576 -0.24422 0.00745 0.7821</pose>
+          <geometry><cylinder><radius>0.1513</radius><length>5.0657</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0202_col">
+          <pose>-2.4879 9.2274 2.1629 0.0 0.0 5.81669</pose>
+          <geometry><cylinder><radius>0.1674</radius><length>4.5258</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0202_vis">
+          <pose>-2.4879 9.2274 2.1629 0.0 0.0 5.81669</pose>
+          <geometry><cylinder><radius>0.1674</radius><length>4.5258</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0203_col">
+          <pose>3.9712 13.3407 1.9815 -0.00978 -0.28646 2.31413</pose>
+          <geometry><cylinder><radius>0.1975</radius><length>4.34</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0203_vis">
+          <pose>3.9712 13.3407 1.9815 -0.00978 -0.28646 2.31413</pose>
+          <geometry><cylinder><radius>0.1975</radius><length>4.34</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0204_col">
+          <pose>-2.9214 -12.4553 2.4845 0.0 0.0 1.93744</pose>
+          <geometry><cylinder><radius>0.2041</radius><length>5.169</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0204_vis">
+          <pose>-2.9214 -12.4553 2.4845 0.0 0.0 1.93744</pose>
+          <geometry><cylinder><radius>0.2041</radius><length>5.169</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0205_col">
+          <pose>7.1162 -15.3798 2.2302 0.0 0.0 3.33939</pose>
+          <geometry><cylinder><radius>0.173</radius><length>4.6605</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0205_vis">
+          <pose>7.1162 -15.3798 2.2302 0.0 0.0 3.33939</pose>
+          <geometry><cylinder><radius>0.173</radius><length>4.6605</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0206_col">
+          <pose>0.5687 29.159 2.1418 -0.18668 0.12274 1.87579</pose>
+          <geometry><cylinder><radius>0.1917</radius><length>4.5974</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0206_vis">
+          <pose>0.5687 29.159 2.1418 -0.18668 0.12274 1.87579</pose>
+          <geometry><cylinder><radius>0.1917</radius><length>4.5974</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0207_col">
+          <pose>-8.7304 14.0822 2.342 0.0 0.0 6.26637</pose>
+          <geometry><cylinder><radius>0.1356</radius><length>4.884</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0207_vis">
+          <pose>-8.7304 14.0822 2.342 0.0 0.0 6.26637</pose>
+          <geometry><cylinder><radius>0.1356</radius><length>4.884</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0208_col">
+          <pose>7.3871 39.3487 2.2164 0.0 0.0 0.66274</pose>
+          <geometry><cylinder><radius>0.1937</radius><length>4.6328</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0208_vis">
+          <pose>7.3871 39.3487 2.2164 0.0 0.0 0.66274</pose>
+          <geometry><cylinder><radius>0.1937</radius><length>4.6328</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0209_col">
+          <pose>-5.9454 50.1056 2.3319 0.0 0.0 2.13012</pose>
+          <geometry><cylinder><radius>0.1481</radius><length>4.8637</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0209_vis">
+          <pose>-5.9454 50.1056 2.3319 0.0 0.0 2.13012</pose>
+          <geometry><cylinder><radius>0.1481</radius><length>4.8637</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0210_col">
+          <pose>8.1325 -10.7832 2.4317 0.0 0.0 5.59519</pose>
+          <geometry><cylinder><radius>0.2376</radius><length>5.0634</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0210_vis">
+          <pose>8.1325 -10.7832 2.4317 0.0 0.0 5.59519</pose>
+          <geometry><cylinder><radius>0.2376</radius><length>5.0634</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0211_col">
+          <pose>-6.0505 22.9865 2.1245 0.0 0.0 2.97058</pose>
+          <geometry><cylinder><radius>0.1262</radius><length>4.4489</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0211_vis">
+          <pose>-6.0505 22.9865 2.1245 0.0 0.0 2.97058</pose>
+          <geometry><cylinder><radius>0.1262</radius><length>4.4489</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0212_col">
+          <pose>7.089 -36.9501 2.1593 0.0 0.0 2.13154</pose>
+          <geometry><cylinder><radius>0.2335</radius><length>4.5186</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0212_vis">
+          <pose>7.089 -36.9501 2.1593 0.0 0.0 2.13154</pose>
+          <geometry><cylinder><radius>0.2335</radius><length>4.5186</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0213_col">
+          <pose>-9.4307 1.2278 2.219 -0.16084 0.04949 2.68944</pose>
+          <geometry><cylinder><radius>0.1705</radius><length>4.7044</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0213_vis">
+          <pose>-9.4307 1.2278 2.219 -0.16084 0.04949 2.68944</pose>
+          <geometry><cylinder><radius>0.1705</radius><length>4.7044</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0214_col">
+          <pose>4.477 49.6451 2.331 0.0 0.0 3.84321</pose>
+          <geometry><cylinder><radius>0.1903</radius><length>4.862</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0214_vis">
+          <pose>4.477 49.6451 2.331 0.0 0.0 3.84321</pose>
+          <geometry><cylinder><radius>0.1903</radius><length>4.862</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0215_col">
+          <pose>-1.1811 -21.1258 2.334 0.0 0.0 0.77898</pose>
+          <geometry><cylinder><radius>0.1761</radius><length>4.868</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0215_vis">
+          <pose>-1.1811 -21.1258 2.334 0.0 0.0 0.77898</pose>
+          <geometry><cylinder><radius>0.1761</radius><length>4.868</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0216_col">
+          <pose>-7.414 -38.4467 2.1558 0.2149 -0.0746 1.97786</pose>
+          <geometry><cylinder><radius>0.2353</radius><length>4.6307</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0216_vis">
+          <pose>-7.414 -38.4467 2.1558 0.2149 -0.0746 1.97786</pose>
+          <geometry><cylinder><radius>0.2353</radius><length>4.6307</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0217_col">
+          <pose>4.0681 -40.2595 2.1856 0.0 0.0 0.15879</pose>
+          <geometry><cylinder><radius>0.1674</radius><length>4.5713</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0217_vis">
+          <pose>4.0681 -40.2595 2.1856 0.0 0.0 0.15879</pose>
+          <geometry><cylinder><radius>0.1674</radius><length>4.5713</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0218_col">
+          <pose>-9.3042 21.8173 2.0642 0.08655 -0.35075 2.36412</pose>
+          <geometry><cylinder><radius>0.2311</radius><length>4.6263</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0218_vis">
+          <pose>-9.3042 21.8173 2.0642 0.08655 -0.35075 2.36412</pose>
+          <geometry><cylinder><radius>0.2311</radius><length>4.6263</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0219_col">
+          <pose>-1.6636 1.4037 2.2563 0.1421 -0.00161 1.93603</pose>
+          <geometry><cylinder><radius>0.1563</radius><length>4.7607</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0219_vis">
+          <pose>-1.6636 1.4037 2.2563 0.1421 -0.00161 1.93603</pose>
+          <geometry><cylinder><radius>0.1563</radius><length>4.7607</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0220_col">
+          <pose>-2.804 27.7228 2.1698 0.0 0.0 1.62799</pose>
+          <geometry><cylinder><radius>0.2001</radius><length>4.5395</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0220_vis">
+          <pose>-2.804 27.7228 2.1698 0.0 0.0 1.62799</pose>
+          <geometry><cylinder><radius>0.2001</radius><length>4.5395</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0221_col">
+          <pose>9.6048 -38.7518 2.0627 0.0 0.0 1.94668</pose>
+          <geometry><cylinder><radius>0.2077</radius><length>4.3254</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0221_vis">
+          <pose>9.6048 -38.7518 2.0627 0.0 0.0 1.94668</pose>
+          <geometry><cylinder><radius>0.2077</radius><length>4.3254</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0222_col">
+          <pose>5.167 -28.1335 2.01 0.0 0.0 4.36136</pose>
+          <geometry><cylinder><radius>0.1613</radius><length>4.22</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0222_vis">
+          <pose>5.167 -28.1335 2.01 0.0 0.0 4.36136</pose>
+          <geometry><cylinder><radius>0.1613</radius><length>4.22</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0223_col">
+          <pose>5.3915 -42.4003 2.068 0.10429 -0.09674 3.64817</pose>
+          <geometry><cylinder><radius>0.2308</radius><length>4.3801</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0223_vis">
+          <pose>5.3915 -42.4003 2.068 0.10429 -0.09674 3.64817</pose>
+          <geometry><cylinder><radius>0.2308</radius><length>4.3801</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0224_col">
+          <pose>-1.9721 -37.442 2.4384 0.0 0.0 1.94724</pose>
+          <geometry><cylinder><radius>0.2375</radius><length>5.0768</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0224_vis">
+          <pose>-1.9721 -37.442 2.4384 0.0 0.0 1.94724</pose>
+          <geometry><cylinder><radius>0.2375</radius><length>5.0768</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0225_col">
+          <pose>6.8285 2.4185 2.3589 -0.02413 0.12905 1.58268</pose>
+          <geometry><cylinder><radius>0.2073</radius><length>4.9605</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0225_vis">
+          <pose>6.8285 2.4185 2.3589 -0.02413 0.12905 1.58268</pose>
+          <geometry><cylinder><radius>0.2073</radius><length>4.9605</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0226_col">
+          <pose>1.7226 -17.5225 2.3728 -0.18373 -0.25286 0.56984</pose>
+          <geometry><cylinder><radius>0.1806</radius><length>5.1955</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0226_vis">
+          <pose>1.7226 -17.5225 2.3728 -0.18373 -0.25286 0.56984</pose>
+          <geometry><cylinder><radius>0.1806</radius><length>5.1955</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0227_col">
+          <pose>-4.2129 -6.4976 2.3995 0.0 0.0 1.52114</pose>
+          <geometry><cylinder><radius>0.1286</radius><length>4.9991</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0227_vis">
+          <pose>-4.2129 -6.4976 2.3995 0.0 0.0 1.52114</pose>
+          <geometry><cylinder><radius>0.1286</radius><length>4.9991</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0228_col">
+          <pose>9.6763 54.1335 2.1381 0.0 0.0 1.39367</pose>
+          <geometry><cylinder><radius>0.1287</radius><length>4.4763</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0228_vis">
+          <pose>9.6763 54.1335 2.1381 0.0 0.0 1.39367</pose>
+          <geometry><cylinder><radius>0.1287</radius><length>4.4763</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0229_col">
+          <pose>-2.9838 -31.9958 2.0131 0.0 0.0 6.24748</pose>
+          <geometry><cylinder><radius>0.1565</radius><length>4.2261</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0229_vis">
+          <pose>-2.9838 -31.9958 2.0131 0.0 0.0 6.24748</pose>
+          <geometry><cylinder><radius>0.1565</radius><length>4.2261</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0230_col">
+          <pose>-7.423 -31.8677 2.329 0.0 0.0 1.49277</pose>
+          <geometry><cylinder><radius>0.1882</radius><length>4.858</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0230_vis">
+          <pose>-7.423 -31.8677 2.329 0.0 0.0 1.49277</pose>
+          <geometry><cylinder><radius>0.1882</radius><length>4.858</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0231_col">
+          <pose>9.4569 33.5898 2.4017 0.0 0.0 2.24297</pose>
+          <geometry><cylinder><radius>0.1249</radius><length>5.0034</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0231_vis">
+          <pose>9.4569 33.5898 2.4017 0.0 0.0 2.24297</pose>
+          <geometry><cylinder><radius>0.1249</radius><length>5.0034</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0232_col">
+          <pose>-4.4625 -15.6026 2.324 0.14006 0.18948 4.96599</pose>
+          <geometry><cylinder><radius>0.1658</radius><length>4.9851</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0232_vis">
+          <pose>-4.4625 -15.6026 2.324 0.14006 0.18948 4.96599</pose>
+          <geometry><cylinder><radius>0.1658</radius><length>4.9851</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0233_col">
+          <pose>-0.8197 8.569 2.4611 -0.16675 -0.03694 5.37755</pose>
+          <geometry><cylinder><radius>0.1683</radius><length>5.1979</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0233_vis">
+          <pose>-0.8197 8.569 2.4611 -0.16675 -0.03694 5.37755</pose>
+          <geometry><cylinder><radius>0.1683</radius><length>5.1979</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0234_col">
+          <pose>5.3108 -37.4939 2.1735 0.0 0.0 3.79299</pose>
+          <geometry><cylinder><radius>0.1768</radius><length>4.5471</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0234_vis">
+          <pose>5.3108 -37.4939 2.1735 0.0 0.0 3.79299</pose>
+          <geometry><cylinder><radius>0.1768</radius><length>4.5471</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0235_col">
+          <pose>8.846 14.7595 2.3101 0.0 0.0 4.44168</pose>
+          <geometry><cylinder><radius>0.1944</radius><length>4.8202</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0235_vis">
+          <pose>8.846 14.7595 2.3101 0.0 0.0 4.44168</pose>
+          <geometry><cylinder><radius>0.1944</radius><length>4.8202</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0236_col">
+          <pose>-0.5005 23.9401 2.394 0.0 0.0 1.58605</pose>
+          <geometry><cylinder><radius>0.1283</radius><length>4.988</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0236_vis">
+          <pose>-0.5005 23.9401 2.394 0.0 0.0 1.58605</pose>
+          <geometry><cylinder><radius>0.1283</radius><length>4.988</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0237_col">
+          <pose>-9.102 -24.5672 2.0338 0.21004 -0.21374 1.08579</pose>
+          <geometry><cylinder><radius>0.1759</radius><length>4.465</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0237_vis">
+          <pose>-9.102 -24.5672 2.0338 0.21004 -0.21374 1.08579</pose>
+          <geometry><cylinder><radius>0.1759</radius><length>4.465</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0238_col">
+          <pose>7.9946 -49.3096 2.3288 0.0 0.0 0.46178</pose>
+          <geometry><cylinder><radius>0.2115</radius><length>4.8576</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0238_vis">
+          <pose>7.9946 -49.3096 2.3288 0.0 0.0 0.46178</pose>
+          <geometry><cylinder><radius>0.2115</radius><length>4.8576</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0239_col">
+          <pose>-5.6014 -14.2991 1.9979 -0.23838 -0.02443 1.18254</pose>
+          <geometry><cylinder><radius>0.1306</radius><length>4.3193</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0239_vis">
+          <pose>-5.6014 -14.2991 1.9979 -0.23838 -0.02443 1.18254</pose>
+          <geometry><cylinder><radius>0.1306</radius><length>4.3193</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0240_col">
+          <pose>8.2375 -40.7135 2.0179 0.0 0.0 1.53906</pose>
+          <geometry><cylinder><radius>0.1471</radius><length>4.2359</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0240_vis">
+          <pose>8.2375 -40.7135 2.0179 0.0 0.0 1.53906</pose>
+          <geometry><cylinder><radius>0.1471</radius><length>4.2359</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0241_col">
+          <pose>-4.6368 34.3721 2.1424 0.0 0.0 2.70572</pose>
+          <geometry><cylinder><radius>0.1609</radius><length>4.4847</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0241_vis">
+          <pose>-4.6368 34.3721 2.1424 0.0 0.0 2.70572</pose>
+          <geometry><cylinder><radius>0.1609</radius><length>4.4847</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0242_col">
+          <pose>-0.3587 2.35 2.0242 0.0 0.0 4.0032</pose>
+          <geometry><cylinder><radius>0.2358</radius><length>4.2484</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0242_vis">
+          <pose>-0.3587 2.35 2.0242 0.0 0.0 4.0032</pose>
+          <geometry><cylinder><radius>0.2358</radius><length>4.2484</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0243_col">
+          <pose>2.1546 -45.6039 2.0007 0.25054 0.20089 5.96601</pose>
+          <geometry><cylinder><radius>0.2074</radius><length>4.4258</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0243_vis">
+          <pose>2.1546 -45.6039 2.0007 0.25054 0.20089 5.96601</pose>
+          <geometry><cylinder><radius>0.2074</radius><length>4.4258</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0244_col">
+          <pose>-1.4442 -18.2352 2.1735 0.0 0.0 4.68699</pose>
+          <geometry><cylinder><radius>0.124</radius><length>4.547</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0244_vis">
+          <pose>-1.4442 -18.2352 2.1735 0.0 0.0 4.68699</pose>
+          <geometry><cylinder><radius>0.124</radius><length>4.547</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0245_col">
+          <pose>0.5236 -19.085 2.3261 0.0 0.0 2.10371</pose>
+          <geometry><cylinder><radius>0.1268</radius><length>4.8521</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0245_vis">
+          <pose>0.5236 -19.085 2.3261 0.0 0.0 2.10371</pose>
+          <geometry><cylinder><radius>0.1268</radius><length>4.8521</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0246_col">
+          <pose>-6.197 27.8277 1.9834 -0.21454 0.08757 3.73476</pose>
+          <geometry><cylinder><radius>0.1255</radius><length>4.2809</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0246_vis">
+          <pose>-6.197 27.8277 1.9834 -0.21454 0.08757 3.73476</pose>
+          <geometry><cylinder><radius>0.1255</radius><length>4.2809</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0247_col">
+          <pose>-5.7908 -8.19 2.1507 -0.29031 0.05452 1.23241</pose>
+          <geometry><cylinder><radius>0.132</radius><length>4.705</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0247_vis">
+          <pose>-5.7908 -8.19 2.1507 -0.29031 0.05452 1.23241</pose>
+          <geometry><cylinder><radius>0.132</radius><length>4.705</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0248_col">
+          <pose>4.8617 -32.8118 2.0617 0.0 0.0 3.56817</pose>
+          <geometry><cylinder><radius>0.2198</radius><length>4.3234</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0248_vis">
+          <pose>4.8617 -32.8118 2.0617 0.0 0.0 3.56817</pose>
+          <geometry><cylinder><radius>0.2198</radius><length>4.3234</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0249_col">
+          <pose>4.257 -10.8181 2.2882 0.0 0.0 4.57261</pose>
+          <geometry><cylinder><radius>0.1499</radius><length>4.7765</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0249_vis">
+          <pose>4.257 -10.8181 2.2882 0.0 0.0 4.57261</pose>
+          <geometry><cylinder><radius>0.1499</radius><length>4.7765</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0250_col">
+          <pose>-5.5417 54.0153 2.3744 0.0 0.0 1.6049</pose>
+          <geometry><cylinder><radius>0.1649</radius><length>4.9488</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0250_vis">
+          <pose>-5.5417 54.0153 2.3744 0.0 0.0 1.6049</pose>
+          <geometry><cylinder><radius>0.1649</radius><length>4.9488</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0251_col">
+          <pose>1.5341 32.4201 2.1615 0.0 0.0 6.14023</pose>
+          <geometry><cylinder><radius>0.1754</radius><length>4.5231</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0251_vis">
+          <pose>1.5341 32.4201 2.1615 0.0 0.0 6.14023</pose>
+          <geometry><cylinder><radius>0.1754</radius><length>4.5231</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0252_col">
+          <pose>2.9185 -34.0094 2.1348 0.0 0.0 2.95213</pose>
+          <geometry><cylinder><radius>0.1807</radius><length>4.4696</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0252_vis">
+          <pose>2.9185 -34.0094 2.1348 0.0 0.0 2.95213</pose>
+          <geometry><cylinder><radius>0.1807</radius><length>4.4696</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0253_col">
+          <pose>-3.8461 48.382 2.4872 0.0 0.0 0.94706</pose>
+          <geometry><cylinder><radius>0.1883</radius><length>5.1744</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0253_vis">
+          <pose>-3.8461 48.382 2.4872 0.0 0.0 0.94706</pose>
+          <geometry><cylinder><radius>0.1883</radius><length>5.1744</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0254_col">
+          <pose>6.1848 37.1341 2.0189 0.0 0.0 2.62828</pose>
+          <geometry><cylinder><radius>0.1375</radius><length>4.2378</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0254_vis">
+          <pose>6.1848 37.1341 2.0189 0.0 0.0 2.62828</pose>
+          <geometry><cylinder><radius>0.1375</radius><length>4.2378</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0255_col">
+          <pose>-2.7132 17.4759 2.3031 -0.02837 0.2828 5.17839</pose>
+          <geometry><cylinder><radius>0.1648</radius><length>5.0071</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0255_vis">
+          <pose>-2.7132 17.4759 2.3031 -0.02837 0.2828 5.17839</pose>
+          <geometry><cylinder><radius>0.1648</radius><length>5.0071</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0256_col">
+          <pose>-3.9953 -27.3396 2.0282 0.0 0.0 1.7327</pose>
+          <geometry><cylinder><radius>0.1483</radius><length>4.2563</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0256_vis">
+          <pose>-3.9953 -27.3396 2.0282 0.0 0.0 1.7327</pose>
+          <geometry><cylinder><radius>0.1483</radius><length>4.2563</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0257_col">
+          <pose>5.4783 47.0136 2.1772 -0.26634 0.17796 1.23189</pose>
+          <geometry><cylinder><radius>0.1355</radius><length>4.7967</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0257_vis">
+          <pose>5.4783 47.0136 2.1772 -0.26634 0.17796 1.23189</pose>
+          <geometry><cylinder><radius>0.1355</radius><length>4.7967</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0258_col">
+          <pose>-5.1245 -39.3184 2.3361 0.0 0.0 1.89422</pose>
+          <geometry><cylinder><radius>0.1555</radius><length>4.8722</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0258_vis">
+          <pose>-5.1245 -39.3184 2.3361 0.0 0.0 1.89422</pose>
+          <geometry><cylinder><radius>0.1555</radius><length>4.8722</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0259_col">
+          <pose>-6.2838 22.0042 2.1514 0.21676 -0.09574 4.02676</pose>
+          <geometry><cylinder><radius>0.1468</radius><length>4.632</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0259_vis">
+          <pose>-6.2838 22.0042 2.1514 0.21676 -0.09574 4.02676</pose>
+          <geometry><cylinder><radius>0.1468</radius><length>4.632</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0260_col">
+          <pose>4.8891 -5.2506 2.353 0.0 0.0 3.75364</pose>
+          <geometry><cylinder><radius>0.169</radius><length>4.906</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0260_vis">
+          <pose>4.8891 -5.2506 2.353 0.0 0.0 3.75364</pose>
+          <geometry><cylinder><radius>0.169</radius><length>4.906</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0261_col">
+          <pose>6.295 35.7569 2.0076 -0.20455 -0.04664 2.77411</pose>
+          <geometry><cylinder><radius>0.127</radius><length>4.3096</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0261_vis">
+          <pose>6.295 35.7569 2.0076 -0.20455 -0.04664 2.77411</pose>
+          <geometry><cylinder><radius>0.127</radius><length>4.3096</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0262_col">
+          <pose>6.2854 -21.6664 2.4016 0.0 0.0 2.43524</pose>
+          <geometry><cylinder><radius>0.1888</radius><length>5.0031</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0262_vis">
+          <pose>6.2854 -21.6664 2.4016 0.0 0.0 2.43524</pose>
+          <geometry><cylinder><radius>0.1888</radius><length>5.0031</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0263_col">
+          <pose>7.8247 2.2607 2.1978 0.0 0.0 2.70265</pose>
+          <geometry><cylinder><radius>0.1548</radius><length>4.5956</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0263_vis">
+          <pose>7.8247 2.2607 2.1978 0.0 0.0 2.70265</pose>
+          <geometry><cylinder><radius>0.1548</radius><length>4.5956</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0264_col">
+          <pose>2.1104 21.7211 2.2253 0.0 0.0 3.90011</pose>
+          <geometry><cylinder><radius>0.1246</radius><length>4.6505</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0264_vis">
+          <pose>2.1104 21.7211 2.2253 0.0 0.0 3.90011</pose>
+          <geometry><cylinder><radius>0.1246</radius><length>4.6505</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0265_col">
+          <pose>6.767 31.3889 2.3875 0.10783 0.26401 3.0597</pose>
+          <geometry><cylinder><radius>0.1914</radius><length>5.1837</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0265_vis">
+          <pose>6.767 31.3889 2.3875 0.10783 0.26401 3.0597</pose>
+          <geometry><cylinder><radius>0.1914</radius><length>5.1837</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0266_col">
+          <pose>7.7637 12.6618 2.1704 0.0 0.0 1.31444</pose>
+          <geometry><cylinder><radius>0.1799</radius><length>4.5408</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0266_vis">
+          <pose>7.7637 12.6618 2.1704 0.0 0.0 1.31444</pose>
+          <geometry><cylinder><radius>0.1799</radius><length>4.5408</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0267_col">
+          <pose>9.1456 -17.1888 2.385 0.0 0.0 4.6798</pose>
+          <geometry><cylinder><radius>0.2231</radius><length>4.97</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0267_vis">
+          <pose>9.1456 -17.1888 2.385 0.0 0.0 4.6798</pose>
+          <geometry><cylinder><radius>0.2231</radius><length>4.97</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0268_col">
+          <pose>-0.9295 14.798 2.1778 -0.18547 -0.18019 0.07388</pose>
+          <geometry><cylinder><radius>0.177</radius><length>4.7113</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0268_vis">
+          <pose>-0.9295 14.798 2.1778 -0.18547 -0.18019 0.07388</pose>
+          <geometry><cylinder><radius>0.177</radius><length>4.7113</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0269_col">
+          <pose>-3.6778 -51.9989 2.0998 0.0 0.0 4.4657</pose>
+          <geometry><cylinder><radius>0.1481</radius><length>4.3996</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0269_vis">
+          <pose>-3.6778 -51.9989 2.0998 0.0 0.0 4.4657</pose>
+          <geometry><cylinder><radius>0.1481</radius><length>4.3996</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0270_col">
+          <pose>9.2379 -33.9949 2.3226 -0.2692 0.15451 4.33406</pose>
+          <geometry><cylinder><radius>0.1422</radius><length>5.0869</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0270_vis">
+          <pose>9.2379 -33.9949 2.3226 -0.2692 0.15451 4.33406</pose>
+          <geometry><cylinder><radius>0.1422</radius><length>5.0869</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0271_col">
+          <pose>8.9431 -52.1244 2.3159 0.0 0.0 1.71373</pose>
+          <geometry><cylinder><radius>0.1208</radius><length>4.8318</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0271_vis">
+          <pose>8.9431 -52.1244 2.3159 0.0 0.0 1.71373</pose>
+          <geometry><cylinder><radius>0.1208</radius><length>4.8318</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0272_col">
+          <pose>-1.5405 -51.3677 2.1252 0.0 0.0 1.17322</pose>
+          <geometry><cylinder><radius>0.2144</radius><length>4.4504</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0272_vis">
+          <pose>-1.5405 -51.3677 2.1252 0.0 0.0 1.17322</pose>
+          <geometry><cylinder><radius>0.2144</radius><length>4.4504</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0273_col">
+          <pose>7.9155 23.2219 2.1821 0.16831 0.1272 0.96726</pose>
+          <geometry><cylinder><radius>0.21</radius><length>4.6674</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0273_vis">
+          <pose>7.9155 23.2219 2.1821 0.16831 0.1272 0.96726</pose>
+          <geometry><cylinder><radius>0.21</radius><length>4.6674</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0274_col">
+          <pose>-6.8819 -22.7858 2.0159 0.0 0.0 4.06858</pose>
+          <geometry><cylinder><radius>0.1936</radius><length>4.2317</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0274_vis">
+          <pose>-6.8819 -22.7858 2.0159 0.0 0.0 4.06858</pose>
+          <geometry><cylinder><radius>0.1936</radius><length>4.2317</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0275_col">
+          <pose>6.0456 -49.0059 2.2658 0.0 0.0 3.70098</pose>
+          <geometry><cylinder><radius>0.1204</radius><length>4.7315</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0275_vis">
+          <pose>6.0456 -49.0059 2.2658 0.0 0.0 3.70098</pose>
+          <geometry><cylinder><radius>0.1204</radius><length>4.7315</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0276_col">
+          <pose>2.0189 -28.5149 2.2066 0.0 0.0 4.33847</pose>
+          <geometry><cylinder><radius>0.2239</radius><length>4.6132</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0276_vis">
+          <pose>2.0189 -28.5149 2.2066 0.0 0.0 4.33847</pose>
+          <geometry><cylinder><radius>0.2239</radius><length>4.6132</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0277_col">
+          <pose>5.0119 -48.5512 2.1876 0.0 0.0 0.0106</pose>
+          <geometry><cylinder><radius>0.1811</radius><length>4.5753</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0277_vis">
+          <pose>5.0119 -48.5512 2.1876 0.0 0.0 0.0106</pose>
+          <geometry><cylinder><radius>0.1811</radius><length>4.5753</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0278_col">
+          <pose>2.8391 -1.8837 2.0277 0.24488 -0.24944 0.89969</pose>
+          <geometry><cylinder><radius>0.2358</radius><length>4.5264</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0278_vis">
+          <pose>2.8391 -1.8837 2.0277 0.24488 -0.24944 0.89969</pose>
+          <geometry><cylinder><radius>0.2358</radius><length>4.5264</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0279_col">
+          <pose>2.9228 -8.5445 2.0645 0.0 0.0 2.33571</pose>
+          <geometry><cylinder><radius>0.1715</radius><length>4.3291</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0279_vis">
+          <pose>2.9228 -8.5445 2.0645 0.0 0.0 2.33571</pose>
+          <geometry><cylinder><radius>0.1715</radius><length>4.3291</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+        <collision name="trunk_0280_col">
+          <pose>-3.76 -47.1326 2.0164 0.0 0.0 0.41195</pose>
+          <geometry><cylinder><radius>0.1288</radius><length>4.2329</length></cylinder></geometry>
+        </collision>
+        <visual name="trunk_0280_vis">
+          <pose>-3.76 -47.1326 2.0164 0.0 0.0 0.41195</pose>
+          <geometry><cylinder><radius>0.1288</radius><length>4.2329</length></cylinder></geometry>
+          <material>
+            <ambient>0.38 0.26 0.16 1</ambient>
+            <diffuse>0.48 0.33 0.20 1</diffuse>
+            <specular>0.04 0.04 0.04 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

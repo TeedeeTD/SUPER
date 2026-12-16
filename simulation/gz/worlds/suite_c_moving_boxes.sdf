@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="suite_c_moving_boxes">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.82 0.88 0.94 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="sunUTC" type="directional">
+      <pose>0 0 50 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1.0</intensity>
+      <direction>0.2 0.5 -0.85</direction>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>60 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>60 40</size></plane></geometry>
+          <material><ambient>0.4 0.42 0.44 1</ambient><diffuse>0.48 0.50 0.52 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Corridor side walls (x in [-4, 26], y = +-4.5, narrow enough that vacating gate matters) -->
+    <model name="corridor_walls">
+      <static>true</static>
+      <link name="walls_link">
+        <collision name="north_wall_col">
+          <pose>11.0 4.5 1.5 0 0 0</pose>
+          <geometry><box><size>30.0 0.3 3.0</size></box></geometry>
+        </collision>
+        <visual name="north_wall_vis">
+          <pose>11.0 4.5 1.5 0 0 0</pose>
+          <geometry><box><size>30.0 0.3 3.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.65 0.65 0.68 1</diffuse></material>
+        </visual>
+        <collision name="south_wall_col">
+          <pose>11.0 -4.5 1.5 0 0 0</pose>
+          <geometry><box><size>30.0 0.3 3.0</size></box></geometry>
+        </collision>
+        <visual name="south_wall_vis">
+          <pose>11.0 -4.5 1.5 0 0 0</pose>
+          <geometry><box><size>30.0 0.3 3.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.65 0.65 0.68 1</diffuse></material>
+        </visual>
+        <!-- Static side pillars flanking x=8 leaving 2.2m center gap once mo_gate vacates -->
+        <collision name="gate_pillar_n_col">
+          <pose>8.0 2.8 1.5 0 0 0</pose>
+          <geometry><box><size>0.6 3.4 3.0</size></box></geometry>
+        </collision>
+        <visual name="gate_pillar_n_vis">
+          <pose>8.0 2.8 1.5 0 0 0</pose>
+          <geometry><box><size>0.6 3.4 3.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.65 0.65 0.68 1</diffuse></material>
+        </visual>
+        <collision name="gate_pillar_s_col">
+          <pose>8.0 -2.8 1.5 0 0 0</pose>
+          <geometry><box><size>0.6 3.4 3.0</size></box></geometry>
+        </collision>
+        <visual name="gate_pillar_s_vis">
+          <pose>8.0 -2.8 1.5 0 0 0</pose>
+          <geometry><box><size>0.6 3.4 3.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.65 0.65 0.68 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Moving box 0: initially blocks the 2.2m gate at (9.2, 0), then vacates to (9.2, +3.0) -->
+    <model name="mo_gate">
+      <static>false</static>
+      <pose>9.2 0.0 1.25 0 0 0</pose>
+      <link name="body">
+        <gravity>false</gravity>
+        <inertial><mass>50.0</mass><inertia><ixx>5</ixx><iyy>5</iyy><izz>5</izz></inertia></inertial>
+        <collision name="body_col"><geometry><box><size>0.5 2.4 2.5</size></box></geometry></collision>
+        <visual name="body_vis">
+          <geometry><box><size>0.5 2.4 2.5</size></box></geometry>
+          <material><ambient>0.9 0.4 0.1 1</ambient><diffuse>0.9 0.4 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Moving box 1: sweeps transversely across corridor at x=13.5 -->
+    <model name="mo_cross_1">
+      <static>false</static>
+      <pose>13.5 -2.8 1.25 0 0 0</pose>
+      <link name="body">
+        <gravity>false</gravity>
+        <inertial><mass>50.0</mass><inertia><ixx>5</ixx><iyy>5</iyy><izz>5</izz></inertia></inertial>
+        <collision name="body_col"><geometry><box><size>0.7 0.7 2.5</size></box></geometry></collision>
+        <visual name="body_vis">
+          <geometry><box><size>0.7 0.7 2.5</size></box></geometry>
+          <material><ambient>0.9 0.2 0.2 1</ambient><diffuse>0.9 0.2 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Moving box 2: sweeps transversely across corridor at x=18.0 (anti-phase) -->
+    <model name="mo_cross_2">
+      <static>false</static>
+      <pose>18.0 2.8 1.25 0 0 0</pose>
+      <link name="body">
+        <gravity>false</gravity>
+        <inertial><mass>50.0</mass><inertia><ixx>5</ixx><iyy>5</iyy><izz>5</izz></inertia></inertial>
+        <collision name="body_col"><geometry><box><size>0.7 0.7 2.5</size></box></geometry></collision>
+        <visual name="body_vis">
+          <geometry><box><size>0.7 0.7 2.5</size></box></geometry>
+          <material><ambient>0.9 0.2 0.2 1</ambient><diffuse>0.9 0.2 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

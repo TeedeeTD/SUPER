@@ -98,7 +98,34 @@ python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scr
   --length 90 --width 28 --bundle-size 4 --min-diameter-mm 2.5 --max-diameter-mm 22.0
 ```
 
-## Map 5+: Bộ 43 map từ `mertgulerx/world-collection`
+## Map 5: Bộ 14 map kiểm chứng bài báo SUPER (`suite_a_*`, `suite_b_*`, `suite_c_*`)
+
+Toàn bộ 14 world kiểm chứng định lượng bài báo đã nằm sẵn trong `simulation/gz/worlds/` và tự động chọn tọa độ spawn an toàn từ `world_spawns.yaml`.
+
+| Nhóm | Các map (`world:=...`) | Auto-spawn `(x, y)` | Đích mẫu `/goal_pose` | Mô tả |
+| --- | --- | --- | --- | --- |
+| **Fig. 6 — Rừng trụ thẳng + cây xiên 3D (`9` map)** | `suite_a_sparse_s1..s3`, `suite_a_medium_s1..s3`, `suite_a_dense_s1..s3` | `(0.0, -50.0)` | `(0.0, 50.0, 1.5)` | Hành lang `110×20 m` với 3 mức mật độ thân cây thẳng & nghiêng |
+| **Fig. 5 — Dây mảnh đơn sợi (`4` map)** | `suite_b_wire_30mm`, `suite_b_wire_20mm`, `suite_b_wire_11mm`, `suite_b_wire_2p5mm` | `(0.0, -4.0)` | `(0.0, 4.0, 1.5)` | Dây treo ngang ở `y = 0, z = 1.5 m`, đường kính `2.5–30 mm` |
+| **Fig. 2F — Vật cản động (`1` map)** | `suite_c_moving_boxes` | `(0.0, 0.0)` | `(22.0, 0.0, 1.5)` | Hành lang có 3 khối `mo_*` (đứng yên cho đến khi điều khiển dịch chuyển) |
+
+### Lệnh chạy nhanh từng nhóm
+```bash
+# 1. Rừng trụ thẳng + cây xiên 3D (Fig. 6, tự spawn tại (0, -50))
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=suite_a_medium_s1 max_vel:=10
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 0.0, y: 50.0, z: 1.5}, orientation: {w: 1.0}}}"
+
+# 2. Dây mảnh đơn sợi 2.5 mm (Fig. 5, tự spawn tại (0, -4))
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=suite_b_wire_2p5mm max_vel:=2.5
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 0.0, y: 4.0, z: 1.5}, orientation: {w: 1.0}}}"
+
+# 3. Hành lang vật cản động (Fig. 2F, bật temporal_decay t_hit)
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=suite_c_moving_boxes temporal_decay:=true decay_time:=1.5
+ros2 topic pub --once /goal_pose geometry_msgs/msg/PoseStamped "{header: {frame_id: 'world'}, pose: {position: {x: 22.0, y: 0.0, z: 1.5}, orientation: {w: 1.0}}}"
+```
+- **Lưu ý với `suite_c_moving_boxes`:** 3 khối `mo_gate`, `mo_cross_1`, `mo_cross_2` đứng yên lúc khởi động; để tạo chuyển động thực tế hãy gửi lệnh qua `gz service /world/suite_c_moving_boxes/set_pose` hoặc chạy kịch bản tự động `verify_runs/gazebo/scripts/run_suite_c.py`.
+- Xem chi tiết quy trình tái lập toàn bộ kết quả & benchmark bài báo tại [HUONG_DAN_CHAY_LAI_BAI_BAO.md](HUONG_DAN_CHAY_LAI_BAI_BAO.md).
+
+## Map 6+: Bộ 43 map từ `mertgulerx/world-collection`
 
 Tất cả 43 world đã được tích hợp sẵn vào `simulation/gz/worlds/` và launch file tự động chọn điểm spawn an toàn từ `world_spawns.yaml` (không bị kẹt tường tại `(0, 0)`):
 
@@ -153,5 +180,6 @@ ros2 launch mission_planner benchmark_dense.launch.py
 ```bash
 cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
 source /opt/ros/humble/setup.bash
-colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 ```
+*(Dùng `--base-paths src` để tránh trùng tên package nếu trong `SUPER_ws` có thư mục `verify_runs/`.)*

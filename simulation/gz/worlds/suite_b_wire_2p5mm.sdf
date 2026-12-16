@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="suite_b_wire_2p5mm">
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <scene>
+      <grid>false</grid>
+      <ambient>0.5 0.5 0.5 1</ambient>
+      <background>0.7 0.8 0.9 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="sunUTC" type="directional">
+      <pose>0 0 100 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1.0</intensity>
+      <direction>0.2 0.5 -0.85</direction>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.3 0.35 0.25 1</ambient><diffuse>0.35 0.42 0.28 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wire_rig">
+      <static>true</static>
+      <link name="rig_link">
+        <collision name="left_post_col">
+          <pose>-1.6 0 1.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.12</radius><length>3.5</length></cylinder></geometry>
+        </collision>
+        <visual name="left_post_vis">
+          <pose>-1.6 0 1.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.12</radius><length>3.5</length></cylinder></geometry>
+          <material><ambient>0.4 0.28 0.18 1</ambient><diffuse>0.5 0.35 0.22 1</diffuse></material>
+        </visual>
+        <collision name="right_post_col">
+          <pose>1.6 0 1.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.12</radius><length>3.5</length></cylinder></geometry>
+        </collision>
+        <visual name="right_post_vis">
+          <pose>1.6 0 1.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.12</radius><length>3.5</length></cylinder></geometry>
+          <material><ambient>0.4 0.28 0.18 1</ambient><diffuse>0.5 0.35 0.22 1</diffuse></material>
+        </visual>
+        <collision name="wire_col">
+          <pose>0 0 1.500 0 1.570796 0</pose>
+          <geometry><cylinder><radius>0.001250</radius><length>3.20</length></cylinder></geometry>
+        </collision>
+        <visual name="wire_vis">
+          <pose>0 0 1.500 0 1.570796 0</pose>
+          <geometry><cylinder><radius>0.001250</radius><length>3.20</length></cylinder></geometry>
+          <material><ambient>0.9 0.2 0.2 1</ambient><diffuse>0.9 0.2 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
