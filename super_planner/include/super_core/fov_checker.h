@@ -107,11 +107,11 @@ namespace super_planner {
             cfg_.upper_angle = upper_fov_angle / 180.0 * M_PI;
             switch (cfg_.type) {
                 case OMNI: {
-                    static const double sqrt2 = sqrt(2);
-                    static double zup = sin(upper_fov_angle) * 5;
-                    static double rup = cos(upper_fov_angle) * 5;
-                    static double zdown = sin(lower_fov_angle) * 5;
-                    static double rdown = cos(lower_fov_angle) * 5;
+                    const double sqrt2 = std::sqrt(2.0);
+                    const double zup = std::sin(cfg_.upper_angle) * 5.0;
+                    const double rup = std::cos(cfg_.upper_angle) * 5.0;
+                    const double zdown = std::sin(cfg_.lower_angle) * 5.0;
+                    const double rdown = std::cos(cfg_.lower_angle) * 5.0;
                     four_pts_.resize(3, 4);
                     four_pts_.col(0) = Eigen::Vector3d(rup, -3, zup);
                     four_pts_.col(1) = Eigen::Vector3d(rup, 3, zup);

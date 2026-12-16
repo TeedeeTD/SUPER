@@ -22,6 +22,10 @@
 */
 
 #pragma once
+
+#include "marsim_render/backend_config.h"
+
+#if MARSIM_USE_OPENGL
 // PCL 相关头文件
 #include <pcl/point_cloud.h>
 #include <pcl/point_types.h>
@@ -212,3 +216,73 @@ namespace marsim {
                 pcl::PointCloud<PointType>::Ptr rendered_cloud);
     };
 };
+
+#else
+
+#include <pcl/point_cloud.h>
+#include <pcl/point_types.h>
+#include <pcl/common/transforms.h>
+#include <pcl/io/pcd_io.h>
+#include <pcl/common/common.h>
+
+#include <Eigen/Dense>
+#include <opencv2/opencv.hpp>
+#include <yaml-cpp/yaml.h>
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <random>
+#include <cmath>
+#include <memory>
+
+#include "marsim_render/config.hpp"
+#include "marsim_render/scope_timer.hpp"
+#include "marsim_render/yaml_loader.hpp"
+
+namespace marsim {
+
+#define CLAMP(value, min, max) \
+((value) < (min) ? (min) : ((value) > (max) ? (max) : (value)))
+
+    template<typename T>
+    using vec_E = std::vector<T, Eigen::aligned_allocator<T>>;
+    using Vec3f = Eigen::Matrix<decimal_t, 3, 1>;
+    using Mat3f = Eigen::Matrix<decimal_t, 3, 3>;
+    typedef pcl::PointXYZI PointType;
+
+    class MarsimRender {
+        Config cfg_;
+        std::default_random_engine eng;
+        std::uniform_real_distribution<decimal_t> uniform_01;
+
+        Eigen::MatrixXi pattern_matrix;
+        std::vector<float> depth_buffer_;
+        std::vector<Eigen::Vector3f> map_points_;
+        pcl::PointCloud<PointType> cloud_color_mesh;
+
+    public:
+        EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+
+        explicit MarsimRender(const std::string& cfg_path_);
+        ~MarsimRender() = default;
+
+        typedef std::shared_ptr<MarsimRender> Ptr;
+
+        void getGlobalMap(pcl::PointCloud<PointType>::Ptr& global_map) {
+            global_map = cloud_color_mesh.makeShared();
+        }
+
+        void renderOnceInWorld(const Eigen::Vector3f& camera_pos,
+                               const Eigen::Quaternionf& camera_q,
+                               const decimal_t& t_pattern_start,
+                               pcl::PointCloud<PointType>::Ptr output_pointcloud);
+
+        void renderOnceInBody(const Eigen::Vector3f& camera_pos,
+                              const Eigen::Quaternionf& camera_q,
+                              const decimal_t& t_pattern_start,
+                              pcl::PointCloud<PointType>::Ptr point_in_sensor);
+    };
+}
+
+#endif  // MARSIM_USE_OPENGL

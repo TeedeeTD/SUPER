@@ -200,12 +200,12 @@ class TidyWireCorridorBuilder:
             self.add_catenary_wire(q0, q1, d_mm, sag_m=sag_m, n_segs=n_segs)
 
     def build_poles(self) -> None:
-        # Main concrete poles every 15 m from x = 10 to x <= length - 4
-        x = 10.0
-        while x <= self.length - 4.0:
+        # Main concrete poles every 11 m from x = 11 to x <= length - 1.5
+        x = 11.0
+        while x <= self.length - 1.5:
             self.main_xs.append(x)
-            x += 15.0
-        self.mid_xs = [0.5 * (self.main_xs[i] + self.main_xs[i + 1]) for i in range(len(self.main_xs) - 1)]
+            x += 11.0
+        self.mid_xs = []
 
         for idx, px in enumerate(self.main_xs):
             for side in (-1.0, 1.0):
@@ -288,7 +288,7 @@ class TidyWireCorridorBuilder:
                 )
 
     def build_transverse_bundles(self) -> None:
-        """Build 10 undulating pole-to-pole powerline/telecom gates forcing dramatic 3D up/down/tilted flight."""
+        """Build 7 undulating pole-to-pole powerline/telecom gates forcing smooth 3D up/down/tilted flight."""
         b = self.bundle_size
         py = self.pole_y
 
@@ -297,19 +297,16 @@ class TidyWireCorridorBuilder:
         thin_high_diams = [clamp(d, self.min_diam_mm, self.max_diam_mm) for d in [2.5, 4.0, 6.0, 8.0, 11.0][:b]]
         thin_low_diams = [clamp(d, self.min_diam_mm, self.max_diam_mm) for d in [6.0, 8.0, 10.0, 11.0][:b]]
 
-        # 10 stations at x = [10, 17.5, 25, 32.5, 40, 47.5, 55, 62.5, 70, 77.5] (last main pole at 85 stays open above goal pad)
-        stations = sorted(self.main_xs[:-1] + self.mid_xs)
+        # 7 stations every 11 m at x = [11, 22, 33, 44, 55, 66, 77] (last pole at 88 stays open above goal pad)
+        stations = self.main_xs[:-1]
         gates = [
-            "LOW",        # x = 10.0: open 0.0..2.4 m
-            "HIGH",       # x = 17.5: open 3.2..5.6 m (climb!)
-            "SLOPE_LR",   # x = 25.0: tilted L-high / R-low window
-            "LOW",        # x = 32.5: open 0.0..2.4 m (dive!)
-            "MID",        # x = 40.0: open 2.0..4.4 m (rise to mid!)
-            "HIGH",       # x = 47.5: open 3.3..5.7 m (climb higher!)
-            "SLOPE_RL",   # x = 55.0: tilted L-low / R-high window
-            "THIN_LOW",   # x = 62.5: open 0.0..2.4 m (dive under thin amber/orange arrays!)
-            "THIN_HIGH",  # x = 70.0: open 3.2..5.6 m (climb over 2.5mm/4mm/6mm/11mm arrays!)
-            "THIN_LOW",   # x = 77.5: open 0.0..2.5 m (dive cleanly toward goal pad (85, 0)!)
+            "LOW",        # x = 11.0: open 0.0..2.65 m
+            "MID",        # x = 22.0: open 1.95..4.55 m (smooth climb!)
+            "HIGH",       # x = 33.0: open 3.05..5.65 m (crest!)
+            "SLOPE_LR",   # x = 44.0: tilted ~2.6 m L-high / R-low window
+            "LOW",        # x = 55.0: open 0.0..2.65 m (dive!)
+            "THIN_HIGH",  # x = 66.0: open 2.70..5.40 m (climb over 2.5mm/4mm/6mm/11mm arrays!)
+            "THIN_LOW",   # x = 77.0: open 0.0..2.75 m (dive cleanly toward goal pad (85, 0)!)
         ]
 
         for idx, sx in enumerate(stations):
@@ -319,8 +316,8 @@ class TidyWireCorridorBuilder:
             d_lo = thin_low_diams if is_thin else telecom_diams
 
             if mode in ("LOW", "THIN_LOW"):
-                z_start = 2.65 if mode == "LOW" else 2.75
-                for k, z_lvl in enumerate((z_start, z_start + 1.15, z_start + 2.30, z_start + 3.45, z_start + 4.45)):
+                z_start = 2.85 if mode == "LOW" else 2.95
+                for k, z_lvl in enumerate((z_start, z_start + 0.85, z_start + 1.70, z_start + 2.55, z_start + 3.40, z_start + 4.25)):
                     diams = d_hi if k < 2 else power_diams
                     self.add_parallel_bundle(
                         (sx, -py, z_lvl), (sx, py, z_lvl),
@@ -328,38 +325,40 @@ class TidyWireCorridorBuilder:
                         spacing_h=0.10, spacing_v=0.09, layout="grid_2xN",
                     )
             elif mode in ("HIGH", "THIN_HIGH"):
-                # Block low & mid-low (z = 0.95, 1.95, 2.95) and top canopy (z = 5.95, 6.95), open 3.2..5.6 m
-                for k, z_lvl in enumerate((0.95, 1.95, 2.95)):
+                # Block low & mid-low and top canopy
+                z_levels = (0.90, 1.75, 2.45) if is_thin else (0.95, 1.90, 2.80)
+                z_tops = (5.65, 6.65) if is_thin else (5.95, 6.95)
+                for k, z_lvl in enumerate(z_levels):
                     diams = d_hi if (is_thin and k >= 1) else d_lo
                     self.add_parallel_bundle(
                         (sx, -py, z_lvl), (sx, py, z_lvl),
                         diams, sag_m=0.12 if is_thin else 0.18, n_segs=4,
-                        spacing_h=0.10, spacing_v=0.09, layout="stack_v",
+                        spacing_h=0.10, spacing_v=0.12, layout="stack_v",
                     )
-                for z_top in (5.95, 6.95):
+                for z_top in z_tops:
                     self.add_parallel_bundle(
                         (sx, -py, z_top), (sx, py, z_top),
                         power_diams, sag_m=0.22, n_segs=4,
                         spacing_h=0.22, layout="row_h",
                     )
             elif mode == "MID":
-                # Block below (z = 0.95, 1.80) and above (z = 4.65, 5.80, 6.90), open 2.0..4.4 m
-                for z_low in (0.95, 1.80):
+                # Block below (z = 0.95, 1.75) and above (z = 4.75, 5.85, 6.95), open 1.95..4.55 m
+                for z_low in (0.95, 1.75):
                     self.add_parallel_bundle(
                         (sx, -py, z_low), (sx, py, z_low),
                         power_diams, sag_m=0.15, n_segs=4,
-                        spacing_h=0.10, spacing_v=0.08, layout="grid_2xN",
+                        spacing_h=0.10, spacing_v=0.12, layout="grid_2xN",
                     )
-                for z_top in (4.65, 5.80, 6.90):
+                for z_top in (4.75, 5.85, 6.95):
                     self.add_parallel_bundle(
                         (sx, -py, z_top), (sx, py, z_top),
                         telecom_diams, sag_m=0.22, n_segs=4,
                         spacing_h=0.12, spacing_v=0.09, layout="grid_2xN",
                     )
             elif mode in ("SLOPE_LR", "SLOPE_RL"):
-                # Sloped 2.3 m window across the road: tilt L->R or R->L
-                low_pairs = [(1.45, 0.65), (2.60, 1.00)]
-                high_pairs = [(4.90, 3.30), (6.05, 4.45), (7.10, 5.75)]
+                # Sloped ~2.6 m window across the road: tilt L->R or R->L
+                low_pairs = [(1.35, 0.55), (2.45, 0.90)]
+                high_pairs = [(5.05, 3.55), (6.15, 4.65), (7.15, 5.80)]
                 if mode == "SLOPE_RL":
                     low_pairs = [(b, a) for a, b in low_pairs]
                     high_pairs = [(b, a) for a, b in high_pairs]

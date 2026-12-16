@@ -147,6 +147,7 @@ void BackupTrajOpt::constraintsFunctional(const Eigen::VectorXd &T,
                 for (int k = 0; k < K; k++) {
                     outerNormal = hPoly.block<1, 3>(k, 0);
                     violaPos = outerNormal.dot(pos) + hPoly(k, 3);
+                    if (violaPos > max_pos_viola_log) max_pos_viola_log = violaPos;
                     if (gcopter::smoothedL1(violaPos, smoothFactor, violaPosPena, violaPosPenaD)) {
                         gradPos += weightPos * violaPosPenaD * outerNormal;
                         pena += weightPos * violaPosPena;
@@ -528,11 +529,13 @@ double BackupTrajOpt::optimize(Trajectory &traj, const double &relCostTol) {
         cout << "\tThr: " << opt_vars.penalty_log(7) << endl;
         cout << "\tTs: " << opt_vars.ts << endl;
     }
+    const double margin_sqr_factor = cfg_.penna_margin * (2.0 + cfg_.penna_margin);
+    const double thr_radi = 0.5 * (cfg_.max_acc_thr - cfg_.min_acc_thr);
     if ((cfg_.penna_pos > 0 && opt_vars.penalty_log(1) > 0.2) ||
-        (cfg_.penna_vel > 0 && opt_vars.penalty_log(2) > cfg_.max_vel * cfg_.penna_margin) ||
-        (cfg_.penna_acc > 0 && opt_vars.penalty_log(3) > cfg_.max_acc * cfg_.penna_margin) ||
-        (cfg_.penna_omg > 0 && opt_vars.penalty_log(6) > cfg_.max_omg * cfg_.penna_margin) ||
-        (cfg_.penna_thr > 0 && opt_vars.penalty_log(7) > cfg_.max_acc * cfg_.penna_margin)) {
+        (cfg_.penna_vel > 0 && opt_vars.penalty_log(2) > cfg_.max_vel * cfg_.max_vel * margin_sqr_factor) ||
+        (cfg_.penna_acc > 0 && opt_vars.penalty_log(3) > cfg_.max_acc * cfg_.max_acc * margin_sqr_factor) ||
+        (cfg_.penna_omg > 0 && opt_vars.penalty_log(6) > cfg_.max_omg * cfg_.max_omg * margin_sqr_factor) ||
+        (cfg_.penna_thr > 0 && opt_vars.penalty_log(7) > thr_radi * thr_radi * margin_sqr_factor)) {
         ret = -1;
         if (cfg_.print_optimizer_log) {
             cout << " -- [BaclOpt] Opt finish, with iter num: " << opt_vars.iter_num << "\n";
@@ -683,7 +686,7 @@ BackupTrajOpt::optimize(const Trajectory &exp_traj,
         success = false;
     }
 
-    if (opt_vars.penalty_log(1) > cfg_.penna_pos * 0.05) {
+    if (opt_vars.penalty_log(1) > 0.2) {
         std::cout << YELLOW << " -- [SUPER] Minco backup_traj out of corridor." << RESET << std::endl;
         success = false;
     }
@@ -767,7 +770,7 @@ BackupTrajOpt::optimize(const Trajectory &exp_traj,
         success = false;
     }
 
-    if (opt_vars.penalty_log(1) > cfg_.penna_pos * 0.05) {
+    if (opt_vars.penalty_log(1) > 0.2) {
         std::cout << YELLOW << " -- [SUPER] Minco backup_traj out of corridor." << RESET << std::endl;
         success = false;
     }

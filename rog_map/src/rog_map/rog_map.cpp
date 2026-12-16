@@ -255,7 +255,7 @@ void ROGMap::updateMap(const PointCloud& cloud, const Pose& pose) {
     }
 
     updateRobotState(pose);
-    updateProbMap(cloud, pose);
+    updateProbMap(cloud, pose, getSystemWalltimeNow());
 
 
     writeTimeConsumingToLog(time_log_file_);

@@ -77,7 +77,7 @@ python3 /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws/src/SUPER/simulation/gz/scr
 
 ## Map 4: Hành lang dây điện bó song song (`wires`)
 
-Hành lang dài `90 m` gồm `14` cột chính + `12` cột phụ với `60` bó dây song song gọn gàng (`227` sợi dây võng catenary `2.5–18 mm`, gồm các bó vượt trên/chui dưới/cửa sổ và màn dây mảnh `2.5–11 mm` ở cuối tuyến):
+Hành lang dài `90 m` gồm `16` cột chính (cách đều `11 m`) với `66` bó dây song song gọn gàng (`278` sợi dây võng catenary `2.5–18.0 mm`, chia `7` cổng nhấp nhô vượt trên/chui dưới/cửa sổ nghiêng và màn dây mảnh `2.5–11 mm` ở cuối tuyến):
 
 ### 1. Khởi chạy mô phỏng
 ```bash
@@ -108,6 +108,7 @@ ros2 launch super_gz_sim super_gz_sim.launch.py world:=<TEN_WORLD>
 
 | Nhóm | Các map nổi bật (`world:=...`) | Mô tả |
 | --- | --- | --- |
+| **Cơ bản (`3` map)** | `default`, `pillars`, `walls` | Sân trống `default`, bãi trụ `pillars`, và phòng tường ngăn `walls` |
 | **F1 — Mê cung (`8` map)** | `F1_maze_s08_braid50_kr`, `F1_maze_s08_braid50_rb`, `F1_maze_s08_perfect_kr`, `F1_maze_s08_perfect_rb`, `F1_maze_s14_braid50_kr`, `F1_maze_s14_braid50_rb`, `F1_maze_s14_perfect_kr`, `F1_maze_s14_perfect_rb` | Mê cung 8×8 và 14×14 (hành lang 2.0–2.2 m, perfect hoặc có vòng lặp braid 50%) |
 | **F2 — Văn phòng (`8` map)** | `F2_office_f30x20_r08_d1`, `F2_office_f30x20_r08_d2`, `F2_office_f30x20_r20_d1`, `F2_office_f30x20_r20_d2`, `F2_office_f50x30_r08_d1`, `F2_office_f50x30_r08_d2`, `F2_office_f50x30_r20_d1`, `F2_office_f50x30_r20_d2` | Văn phòng `30×20 m` và `50×30 m`, 8–20 phòng, cửa 1.2 m |
 | **F3 — Kệ kho (`5` map)** | `F3_aisles_h30x20_a150_x1`, `F3_aisles_h30x20_a150_x3`, `F3_aisles_h30x20_a300_x1`, `F3_aisles_h30x20_a300_x3`, `F3_aisles_h60x40_a300_x1` | Lối đi kho hàng `30×20 m` và `60×40 m`, rộng `1.5–3.0 m` |
@@ -128,7 +129,27 @@ ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest no_follow:=1
 ```
 - **Chỉnh góc nhìn camera follow (tuỳ chọn):** `FOLLOW_OFFSET_X=-3.0 FOLLOW_OFFSET_Y=-3.0 FOLLOW_OFFSET_Z=2.5` (hoặc `follow_offset_x:=-3.0 follow_offset_y:=-3.0 follow_offset_z:=2.5`).
 
-### 5. Build lại khi sửa code C++
+### 5. Tùy chỉnh tốc độ bay tối đa (`MAX_VEL` / `max_vel`, mặc định `5.0 m/s`)
+- Chấp nhận giá trị trong `[0.5, 25.0]` m/s; khi `max_vel > 5.0` tự động mở rộng giới hạn gia tốc/tilt (`max_tilt_deg`), horizon và `rog_map.map_size`:
+```bash
+MAX_VEL=20 ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest
+# hoặc: ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest max_vel:=20
+```
+
+### 6. Chế độ vật cản động (`t_hit` temporal decay trong ROG-Map)
+- Khi gặp vật cản di động, bật cơ chế tự xóa voxel quá hạn $t_c - t_{hit} \ge t_d$:
+```bash
+ros2 launch super_gz_sim super_gz_sim.launch.py world:=<TEN_WORLD> temporal_decay:=true decay_time:=2.0
+```
+
+### 7. Chạy benchmark gốc không qua Gazebo (`perfect_drone_sim` + `marsim_render` CPU/OpenGL)
+```bash
+ros2 launch mission_planner benchmark_high_speed.launch.py
+ros2 launch mission_planner benchmark_dense.launch.py
+# Chạy headless (tắt RViz2): thêm rviz:=false
+```
+
+### 8. Build lại khi sửa code C++
 ```bash
 cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
 source /opt/ros/humble/setup.bash

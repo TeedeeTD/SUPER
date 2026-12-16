@@ -150,3 +150,7 @@ rog_map:
     p_hit: 0.9
     p_max: 0.98
     unk_thresh: 1.0
+
+  temporal_decay:
+    enable: false
+    decay_time: 2.0

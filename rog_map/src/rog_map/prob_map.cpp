@@ -21,6 +21,7 @@
 * along with ROG-Map. If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include <chrono>
 #include <rog_map/prob_map.h>
 using namespace rog_map;
 using namespace super_utils;
@@ -80,6 +81,9 @@ void ProbMap::initProbMap() {
 
 
     occupancy_buffer_.resize(map_size, 0);
+    if (cfg_.temporal_decay_en) {
+        hit_time_buffer_.resize(map_size, -1.0);
+    }
     raycast_data_.raycaster.setResolution(cfg_.resolution);
     raycast_data_.operation_cnt.resize(map_size, 0);
     raycast_data_.hit_cnt.resize(map_size, 0);
@@ -252,6 +256,8 @@ void ProbMap::writeMapInfoToLog(std::ofstream& log_file) {
     log_file << "\tvirtual_ground_height: " << cfg_.virtual_ground_height << std::endl;
     log_file << "\tbatch_update_size: " << cfg_.batch_update_size << std::endl;
     log_file << "\tfrontier_extraction_en: " << cfg_.frontier_extraction_en << std::endl;
+    log_file << "\ttemporal_decay_en: " << cfg_.temporal_decay_en << std::endl;
+    log_file << "\ttemporal_decay_time: " << cfg_.temporal_decay_time << std::endl;
     inf_map_->writeMapInfoToLog(log_file);
 }
 
@@ -305,8 +311,15 @@ void ProbMap::slideAllMap(const rog_map::Vec3f& pos) {
     }
 }
 
-void ProbMap::updateProbMap(const PointCloud& cloud, const Pose& pose) {
+void ProbMap::updateProbMap(const PointCloud& cloud, const Pose& pose, const double& cur_time) {
     TimeConsuming tc("updateMap", false);
+    if (cfg_.temporal_decay_en) {
+        cur_update_time_ = (cur_time >= 0.0)
+                               ? cur_time
+                               : std::chrono::duration<double>(
+                                     std::chrono::steady_clock::now().time_since_epoch())
+                                     .count();
+    }
     const Vec3f& pos = pose.first;
     time_consuming_[4] = cloud.size();
     if (cfg_.map_sliding_en && !insideLocalMap(pos) && raycast_data_.batch_update_counter == 0) {
@@ -346,6 +359,9 @@ void ProbMap::updateProbMap(const PointCloud& cloud, const Pose& pose) {
         probabilisticMapFromCache();
         time_consuming_[2] = t_update.stop();
         map_empty_ = false;
+    }
+    if (cfg_.temporal_decay_en) {
+        expireTemporalDecay(cur_update_time_);
     }
     inf_map_->getInflationNumAndTime(time_consuming_[6], time_consuming_[3]);
     time_consuming_[0] = tc.stop();
@@ -545,6 +561,9 @@ void ProbMap::resetCell(const int& hash_id) {
         // nothing need to do
     }
     ret = 0;
+    if (cfg_.temporal_decay_en) {
+        hit_time_buffer_[hash_id] = -1.0;
+    }
 }
 
 void ProbMap::probabilisticMapFromCache() {
@@ -604,6 +623,13 @@ void ProbMap::hitPointUpdate(const Vec3f& pos, const int& hash_id, const int& hi
         to_type = GridType::UNKNOWN;
     }
 
+    if (cfg_.temporal_decay_en && to_type == GridType::OCCUPIED && cur_update_time_ >= 0.0) {
+        Vec3i hit_id_g;
+        posToGlobalIndex(pos, hit_id_g);
+        hit_time_buffer_[hash_id] = cur_update_time_;
+        decay_queue_.emplace_back(hit_id_g, cur_update_time_);
+    }
+
     if (from_type != to_type) {
         Vec3f center_pos;
         Vec3i id_g;
@@ -647,6 +673,9 @@ void ProbMap::missPointUpdate(const Vec3f& pos, const int& hash_id, const int& h
     }
     else {
         to_type = GridType::UNKNOWN;
+    }
+    if (cfg_.temporal_decay_en && from_type == GridType::OCCUPIED && to_type != GridType::OCCUPIED) {
+        hit_time_buffer_[hash_id] = -1.0;
     }
     // Catch the jump edge
     if (from_type != to_type) {
@@ -839,10 +868,47 @@ void ProbMap::resetLocalMap() {
     double unk_value = (cfg_.l_free + cfg_.l_occ)/2.0;
     // Clear local map
     std::fill(occupancy_buffer_.begin(), occupancy_buffer_.end(), unk_value);
+    if (cfg_.temporal_decay_en) {
+        std::fill(hit_time_buffer_.begin(), hit_time_buffer_.end(), -1.0);
+        decay_queue_.clear();
+    }
     while (!raycast_data_.update_cache_id_g.empty()) {
         raycast_data_.update_cache_id_g.pop();
     }
     raycast_data_.batch_update_counter = 0;
     std::fill(raycast_data_.operation_cnt.begin(), raycast_data_.operation_cnt.end(), 0);
     std::fill(raycast_data_.hit_cnt.begin(), raycast_data_.hit_cnt.end(), 0);
+}
+
+void ProbMap::expireTemporalDecay(const double& cur_time) {
+    if (!cfg_.temporal_decay_en || cfg_.temporal_decay_time <= 0.0 || cur_time < 0.0) {
+        return;
+    }
+    const float unk_value = 0.5f * (cfg_.l_free + cfg_.l_occ);
+    while (!decay_queue_.empty()) {
+        const auto& front = decay_queue_.front();
+        if ((cur_time - front.second) < cfg_.temporal_decay_time) {
+            break;
+        }
+        const Vec3i id_g = front.first;
+        decay_queue_.pop_front();
+        if (!insideLocalMap(id_g)) {
+            continue;
+        }
+        const int hash_id = getHashIndexFromGlobalIndex(id_g);
+        const double last_hit = hit_time_buffer_[hash_id];
+        if (last_hit < 0.0 || (cur_time - last_hit) < cfg_.temporal_decay_time) {
+            continue;
+        }
+        hit_time_buffer_[hash_id] = -1.0;
+        if (isOccupied(occupancy_buffer_[hash_id])) {
+            occupancy_buffer_[hash_id] = unk_value;
+            Vec3f center_pos;
+            globalIndexToPos(id_g, center_pos);
+            inf_map_->updateGridCounter(center_pos, GridType::OCCUPIED, GridType::UNKNOWN);
+            if (cfg_.esdf_en) {
+                esdf_map_->updateGridCounter(center_pos, GridType::OCCUPIED, GridType::UNKNOWN);
+            }
+        }
+    }
 }

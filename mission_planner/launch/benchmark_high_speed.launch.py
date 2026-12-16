@@ -27,6 +27,10 @@ def generate_launch_description():
         'use_sim_time', default_value='false',
         description='Use simulation (Gazebo) clock if true'
     )
+    declare_rviz_cmd = DeclareLaunchArgument(
+        'rviz', default_value='true',
+        description='Launch RViz2'
+    )
     declare_config_path_cmd = DeclareLaunchArgument(
         'config_name', default_value=default_config_path,
         description='Yaml config file path'
@@ -50,6 +54,7 @@ def generate_launch_description():
 
     ld = LaunchDescription()
     ld.add_action(declare_use_sim_time_cmd)
+    ld.add_action(declare_rviz_cmd)
     ld.add_action(declare_config_path_cmd)
     ld.add_action(declare_data_path_cmd)
     ld.add_action(perfect_drone_sim_config_name_cmd)
@@ -60,6 +65,7 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         arguments=['-d', default_rviz_config_path],
+        condition=IfCondition(LaunchConfiguration('rviz')),
         output='screen'
     )
     ld.add_action(rviz_node)

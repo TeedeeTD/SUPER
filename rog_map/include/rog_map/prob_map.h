@@ -24,7 +24,9 @@
 
 #pragma once
 
+#include <deque>
 #include <queue>
+#include <utility>
 #include <rog_map/inf_map.h>
 #include <rog_map/free_cnt_map.h>
 #include <rog_map/esdf_map.h>
@@ -97,7 +99,7 @@ namespace rog_map {
 
         void writeMapInfoToLog(std::ofstream &log_file);
 
-        void updateProbMap(const PointCloud &cloud, const Pose &pose);
+        void updateProbMap(const PointCloud &cloud, const Pose &pose, const double &cur_time = -1.0);
 
     protected:
         rog_map::Config cfg_;
@@ -106,6 +108,9 @@ namespace rog_map {
         ESDFMap::Ptr esdf_map_;
         /// Spherical neighborhood lookup table
         std::vector<float> occupancy_buffer_;
+        std::vector<double> hit_time_buffer_;
+        std::deque<std::pair<Vec3i, double>> decay_queue_;
+        double cur_update_time_{-1.0};
 
         bool map_empty_{true};
         struct RaycastData {
@@ -162,5 +167,7 @@ namespace rog_map {
         void updateLocalBox(const Vec3f &cur_odom);
 
         void resetLocalMap() override;
+
+        void expireTemporalDecay(const double &cur_time);
     };
 }

@@ -207,6 +207,9 @@ namespace rog_map {
             }
             local_update_box_d = Vec3f(update_box[0], update_box[1], update_box[2]);
 
+            loader.LoadParam(name_space + "/temporal_decay/enable", temporal_decay_en, false);
+            loader.LoadParam(name_space + "/temporal_decay/decay_time", temporal_decay_time, 2.0);
+
 
             loader.LoadParam(name_space + "/virtual_ground_height", virtual_ground_height, -0.1);
             loader.LoadParam(name_space + "/virtual_ceil_height", virtual_ceil_height, -0.1);
@@ -345,6 +348,8 @@ namespace rog_map {
 
         double unk_thresh{};
         double map_sliding_thresh{};
+        bool temporal_decay_en{false};
+        double temporal_decay_time{2.0};
 
         void resetMapSize() {
             int inflation_ratio = ceil(inflation_resolution / resolution);

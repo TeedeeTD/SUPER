@@ -26,6 +26,7 @@
 
 #include <marsim_render/yaml_loader.hpp>
 #include <cmath>
+#include <filesystem>
 
 #define CONFIG_FILE_DIR(name) (std::string(std::string(ROOT_DIR) + "config/"+(name)))
 #define PCD_FILE_DIR(name) (std::string(std::string(ROOT_DIR) + "pcd/"+(name)))
@@ -55,7 +56,15 @@ namespace marsim {
             loader.LoadParam("sensing_rate", sensing_rate, 10, true);
             loader.LoadParam("lidar_type", lidar_type, 0, true);
             loader.LoadParam("pcd_name", pcd_name, std::string{}, false);
-            pcd_name = PCD_FILE_DIR(pcd_name);
+            if (!pcd_name.empty() && pcd_name.front() != '/') {
+                const auto sibling_pcd =
+                    std::filesystem::path(cfg_path).parent_path().parent_path() / "pcd" / pcd_name;
+                if (std::filesystem::exists(sibling_pcd)) {
+                    pcd_name = sibling_pcd.string();
+                } else {
+                    pcd_name = PCD_FILE_DIR(pcd_name);
+                }
+            }
             loader.LoadParam("is_360lidar", is_360lidar, true, false);
             loader.LoadParam("polar_resolution", polar_resolution, 0.1f, false);
             loader.LoadParam("fx", fx, 250.0f, false);
@@ -68,6 +77,7 @@ namespace marsim {
             loader.LoadParam("inf_point_en", inf_point_en, false, false);
             loader.LoadParam("print_time_consumption", print_time_consumption, false, false);
 
+            cover_dis = 0.55f * 1.7321f * downsample_res;
             effect_range = cover_dis / sin(0.5 * polar_resolution * M_PI / 180.0);
             width = is_360lidar ? ceil(360.0 / polar_resolution) : ceil(yaw_fov / polar_resolution);
             height = ceil(vertical_fov / polar_resolution);

@@ -7,12 +7,14 @@ se3_controller_node:
     moment_constant: 0.016
     max_rot_velocity: 1660.0
     inertia_diag: [0.0067, 0.0067, 0.0096]
-    kp: [5.7, 5.7, 4.2]
-    kv: [3.4, 3.4, 2.8]
+    kp: [7.0, 7.0, 5.2]
+    kv: [4.4, 4.4, 3.6]
     ki_z: 0.5
     kr: [225.0, 225.0, 64.0]
     kw: [27.0, 27.0, 14.4]
     max_tilt_deg: 45.0
+    rotor_drag_coeff: 8.06428e-5
+    max_omega_ff: 6.0
     hover_height: 1.5
     takeoff_speed: 0.8
     control_rate_hz: 200.0

@@ -25,6 +25,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
 
 # Add compiler flags to treat all warnings as errors
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
@@ -44,37 +45,65 @@ add_definitions(-DROOT_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/\")
 # Find required packages
 find_package(Eigen3 REQUIRED)
 find_package(OpenCV REQUIRED)
-find_package(GLEW REQUIRED)
-find_package(OpenGL REQUIRED)
-find_package(glfw3 REQUIRED)
+find_package(GLEW QUIET)
+find_package(OpenGL QUIET)
+find_package(glfw3 QUIET)
 find_package(PCL REQUIRED)
 find_package(OpenMP REQUIRED)
 find_package(yaml-cpp REQUIRED)
 
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/marsim_render")
 
-set(includes
-        include
-        ${Eigen3_INCLUDE_DIRS}
-        ${OpenCV_INCLUDE_DIRS}
-        ${Pangolin_INCLUDE_DIRS}
-        ${OPENGL_INCLUDE_DIR}
-        ${GLEW_INCLUDE_DIRS}
-        ${glfw3_INCLUDE_DIRS}
-        ${PCL_INCLUDE_DIRS}
-)
+if (glfw3_FOUND AND GLEW_FOUND AND OpenGL_FOUND)
+    set(MARSIM_USE_OPENGL_VAL 1)
+    set(includes
+            include
+            ${Eigen3_INCLUDE_DIRS}
+            ${OpenCV_INCLUDE_DIRS}
+            ${Pangolin_INCLUDE_DIRS}
+            ${OPENGL_INCLUDE_DIR}
+            ${GLEW_INCLUDE_DIRS}
+            ${glfw3_INCLUDE_DIRS}
+            ${PCL_INCLUDE_DIRS}
+    )
+    set(third_party_libs
+            ${OpenCV_LIBRARIES}
+            ${Pangolin_LIBRARIES}
+            ${OPENGL_LIBRARIES}
+            ${GLEW_LIBRARIES}
+            ${glfw3_LIBRARIES}
+            ${PCL_LIBRARIES}
+            OpenMP::OpenMP_CXX
+            glfw
+            dl
+            yaml-cpp
+    )
+    set(MARSIM_SOURCES
+            include/glad/glad.c
+            src/marsim_render.cpp
+    )
+else ()
+    set(MARSIM_USE_OPENGL_VAL 0)
+    message(STATUS "[marsim_render] glfw3/OpenGL not found; building CPU spherical Z-buffer backend")
+    set(includes
+            include
+            ${Eigen3_INCLUDE_DIRS}
+            ${OpenCV_INCLUDE_DIRS}
+            ${PCL_INCLUDE_DIRS}
+    )
+    set(third_party_libs
+            ${OpenCV_LIBRARIES}
+            ${PCL_LIBRARIES}
+            OpenMP::OpenMP_CXX
+            yaml-cpp
+    )
+    set(MARSIM_SOURCES
+            src/marsim_render_cpu.cpp
+    )
+endif ()
 
-set(third_party_libs
-        ${OpenCV_LIBRARIES}
-        ${Pangolin_LIBRARIES}
-        ${OPENGL_LIBRARIES}
-        ${GLEW_LIBRARIES}
-        ${glfw3_LIBRARIES}
-        ${PCL_LIBRARIES}
-        OpenMP::OpenMP_CXX
-        glfw
-        dl
-        yaml-cpp
-)
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/marsim_render/backend_config.h"
+     "#pragma once\n#define MARSIM_USE_OPENGL ${MARSIM_USE_OPENGL_VAL}\n")
 
 set(ros_libs
         rclcpp
@@ -83,12 +112,16 @@ set(ros_libs
 
 
 include_directories(
+        ${CMAKE_CURRENT_BINARY_DIR}
         ${includes}
 )
 
 add_library(${PROJECT_NAME} SHARED
-        include/glad/glad.c
-        src/marsim_render.cpp
+        ${MARSIM_SOURCES}
+)
+
+target_include_directories(${PROJECT_NAME} PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
 )
 
 
@@ -112,6 +145,9 @@ ament_export_libraries(${PROJECT_NAME}
 ament_export_include_directories(${includes})
 install(DIRECTORY include/
         DESTINATION include/
+)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/marsim_render/backend_config.h"
+        DESTINATION include/marsim_render
 )
 
 ament_package()

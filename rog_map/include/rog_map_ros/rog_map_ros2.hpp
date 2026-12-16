@@ -157,7 +157,7 @@ namespace rog_map {
             rc_.unfinished_frame_cnt = 0;
             rc_.updete_lock.unlock();
 
-            updateProbMap(temp_pc, temp_pose);
+            updateProbMap(temp_pc, temp_pose, getSystemWalltimeNow());
 
             writeTimeConsumingToLog(time_log_file_);
         }
