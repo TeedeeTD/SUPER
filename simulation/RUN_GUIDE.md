@@ -163,20 +163,41 @@ MAX_VEL=20 ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest
 # hoặc: ros2 launch super_gz_sim super_gz_sim.launch.py world:=forest max_vel:=20
 ```
 
-### 6. Chế độ vật cản động (`t_hit` temporal decay trong ROG-Map)
+### 6. Chọn bộ điều khiển bám quỹ đạo (`controller:=ommpc` mặc định hoặc `controller:=se3`)
+- **Mặc định (`controller:=ommpc`):** Bộ On-Manifold MPC (`ommpc_controller_node`, giải QP qua OSQP) nhận trực tiếp đa thức dự đoán `/planning_cmd/poly_traj` từ `super_planner`.
+- **Đối chứng SE(3) (`controller:=se3`):** Dùng `se3_controller_node` để so sánh A/B:
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+# Mặc định dùng OMMPC (base chuẩn bài báo)
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=suite_a_medium_s1 max_vel:=10
+
+# Bay 20 m/s trong rừng F4 với OMMPC
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=F4_forest_s80_d003 max_vel:=20
+
+# Bay dây điện 10 m/s với OMMPC
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=wires max_vel:=10
+
+# Chuyển về SE(3) để so sánh A/B
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=wires max_vel:=10 controller:=se3
+```
+
+### 7. Chế độ vật cản động (`t_hit` temporal decay trong ROG-Map)
 - Khi gặp vật cản di động, bật cơ chế tự xóa voxel quá hạn $t_c - t_{hit} \ge t_d$:
 ```bash
 ros2 launch super_gz_sim super_gz_sim.launch.py world:=<TEN_WORLD> temporal_decay:=true decay_time:=2.0
 ```
 
-### 7. Chạy benchmark gốc không qua Gazebo (`perfect_drone_sim` + `marsim_render` CPU/OpenGL)
+### 8. Chạy benchmark gốc không qua Gazebo (`perfect_drone_sim` + `marsim_render` CPU/OpenGL)
 ```bash
 ros2 launch mission_planner benchmark_high_speed.launch.py
 ros2 launch mission_planner benchmark_dense.launch.py
 # Chạy headless (tắt RViz2): thêm rviz:=false
 ```
 
-### 8. Build lại khi sửa code C++
+### 9. Build lại khi sửa code C++
 ```bash
 cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
 source /opt/ros/humble/setup.bash

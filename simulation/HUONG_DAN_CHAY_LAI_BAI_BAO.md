@@ -37,10 +37,30 @@ ros2 launch mission_planner benchmark_dense.launch.py
 
 ## 2. Chạy trực quan 3D trong Gazebo Harmonic + RViz2 (Camera Follow mặc định)
 
-Gói `super_gz_sim` mặc định **BẬT camera follow** trên cả Gazebo GUI (`/gui/track`) và RViz2 (`Target Frame: base_link`).
+Gói `super_gz_sim` mặc định sử dụng **bộ điều khiển On-Manifold MPC (`controller:=ommpc`)** nhận trực tiếp đa thức `/planning_cmd/poly_traj` từ `super_planner`, và **BẬT camera follow** trên cả Gazebo GUI (`/gui/track`) và RViz2 (`Target Frame: base_link`).
 
+- **Chuyển đổi bộ điều khiển để so sánh A/B:** mặc định `controller:=ommpc`; thêm `controller:=se3` (hoặc `CONTROLLER=se3`) nếu muốn dùng bộ điều khiển SE(3) PD.
 - **Tắt follow (giống `PX4_GZ_NO_FOLLOW=1`):** thêm `NO_FOLLOW=1` trước lệnh hoặc thêm `no_follow:=1`.
 - **Chỉnh góc camera follow:** dùng `FOLLOW_OFFSET_X=-3.5 FOLLOW_OFFSET_Y=-3.5 FOLLOW_OFFSET_Z=2.5` (hoặc `follow_offset_x:=... follow_offset_y:=... follow_offset_z:=...`).
+
+**Lệnh chạy nhanh OMMPC (mặc định) & đối chứng SE(3):**
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+# Mặc định dùng OMMPC (base chuẩn bài báo)
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=suite_a_medium_s1 max_vel:=10
+
+# Bay 20 m/s trong rừng F4 với OMMPC
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=F4_forest_s80_d003 max_vel:=20
+
+# Bay dây điện 10 m/s với OMMPC
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=wires max_vel:=10
+
+# Chuyển về SE(3) để so sánh A/B
+GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=wires max_vel:=10 controller:=se3
+```
 
 ### A. Map rừng 3D `110×20 m` cây thẳng + cây xiên theo Fig. 6 (mục tiêu `100 m`)
 

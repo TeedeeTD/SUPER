@@ -48,10 +48,18 @@ def _parse_decay_time(raw: str) -> float:
     return val
 
 
+def _parse_controller(raw: str) -> str:
+    val = raw.strip().lower() or "ommpc"
+    if val not in ("ommpc", "se3"):
+        raise ValueError(f"Invalid controller {raw!r}: expected 'ommpc' or 'se3'")
+    return val
+
+
 def _launch_setup(context, *args, **kwargs):
     pkg_share = get_package_share_directory("super_gz_sim")
     bridge_cfg = os.path.join(pkg_share, "config", "bridge.yaml")
     ctrl_cfg = os.path.join(pkg_share, "config", "super_gz_controller.yaml")
+    ommpc_cfg = os.path.join(pkg_share, "config", "super_gz_ommpc.yaml")
     planner_cfg = os.path.join(pkg_share, "config", "super_gz_planner.yaml")
 
     world_name = LaunchConfiguration("world").perform(context)
@@ -65,6 +73,7 @@ def _launch_setup(context, *args, **kwargs):
     spawn_y = LaunchConfiguration("spawn_y").perform(context)
     spawn_z = LaunchConfiguration("spawn_z").perform(context)
     max_vel = _parse_max_vel(LaunchConfiguration("max_vel").perform(context))
+    controller_kind = _parse_controller(LaunchConfiguration("controller").perform(context))
     temporal_decay = _is_truthy(LaunchConfiguration("temporal_decay").perform(context))
     decay_time = _parse_decay_time(LaunchConfiguration("decay_time").perform(context))
 
@@ -170,12 +179,20 @@ def _launch_setup(context, *args, **kwargs):
         output="screen",
     )
 
-    se3_controller = Node(
-        package="super_gz_sim",
-        executable="se3_controller_node",
-        parameters=ctrl_params,
-        output="screen",
-    )
+    if controller_kind == "ommpc":
+        controller_node = Node(
+            package="super_gz_sim",
+            executable="ommpc_controller_node",
+            parameters=[ommpc_cfg, {"use_sim_time": True}],
+            output="screen",
+        )
+    else:
+        controller_node = Node(
+            package="super_gz_sim",
+            executable="se3_controller_node",
+            parameters=ctrl_params,
+            output="screen",
+        )
 
     super_planner = Node(
         package="super_planner",
@@ -201,7 +218,7 @@ def _launch_setup(context, *args, **kwargs):
         spawn_uav,
         gz_bridge,
         lidar_to_world,
-        se3_controller,
+        controller_node,
         super_planner,
         rviz_node,
     ]
@@ -268,6 +285,11 @@ def generate_launch_description():
             "max_vel",
             default_value=os.environ.get("MAX_VEL") or "5.0",
             description="Maximum planner velocity in m/s [0.5, 25.0] (or set env MAX_VEL=<float>)",
+        ),
+        DeclareLaunchArgument(
+            "controller",
+            default_value=os.environ.get("CONTROLLER", "ommpc"),
+            description="Trajectory tracking controller: ommpc (default) or se3",
         ),
         DeclareLaunchArgument(
             "temporal_decay",
