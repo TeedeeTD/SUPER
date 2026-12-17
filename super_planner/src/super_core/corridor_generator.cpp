@@ -211,8 +211,8 @@ namespace super_planner {
         // TODO the box did not consider the robot_r
         map_ptr_->boundBoxByLocalMap(box_min, box_max);
         map_ptr_->boxSearch(box_min, box_max, OCCUPIED, pc);
-        box_min.z() += robot_r_;
-        box_max.z() -= robot_r_;
+        box_min.z() = std::min(box_min.z() + robot_r_, pt.z() - 0.05);
+        box_max.z() = std::max(box_max.z() - robot_r_, pt.z() + 0.05);
         MatD4f planes;
         Eigen::Vector3d a = pt, b = pt;
         Eigen::Matrix<double, 6, 4> bd = Eigen::Matrix<double, 6, 4>::Zero();
@@ -307,8 +307,10 @@ namespace super_planner {
         getSeedBBox(line.first, line.second, box_min, box_max);
         map_ptr_->boundBoxByLocalMap(box_min, box_max);
         map_ptr_->boxSearch(box_min, box_max, OCCUPIED, pc);
-        box_min.z() += robot_r_;
-        box_max.z() -= robot_r_;
+        const double seed_z_min = std::min(line.first.z(), line.second.z());
+        const double seed_z_max = std::max(line.first.z(), line.second.z());
+        box_min.z() = std::min(box_min.z() + robot_r_, seed_z_min - 0.05);
+        box_max.z() = std::max(box_max.z() - robot_r_, seed_z_max + 0.05);
         MatD4f planes;
         Eigen::Vector3d a = line.first, b = line.second;
         Eigen::Matrix<double, 6, 4> bd = Eigen::Matrix<double, 6, 4>::Zero();
