@@ -1,0 +1,63 @@
+ommpc_controller_node:
+  ros__parameters:
+    output_mode: "px4_mavros"
+    px4_ec_min: 150.0
+    px4_ec_max: 1660.0
+    auto_arm_offboard: true
+    sync_px4_params: true
+    px4_rate_pid:
+      roll_pitch_p: 0.105
+      roll_pitch_i: 0.14
+      roll_pitch_d: 0.0020
+      yaw_p: 0.16
+      yaw_i: 0.09
+      yaw_d: 0.0
+
+    mass: 1.64
+    gravity: 9.8
+    arm_xy: 0.099
+    motor_constant: 8.54858e-6
+    moment_constant: 0.016
+    max_rot_velocity: 1660.0
+    max_ref_tilt_deg: 60.0
+    max_tilt_deg: 72.0
+    hover_height: 1.5
+    takeoff_speed: 0.8
+    control_rate_hz: 200.0
+    mpc_rate_hz: 100.0
+
+    inertia_diag: [0.0067, 0.0067, 0.0096]
+    k_omega: [22.0, 22.0, 14.0]
+
+    use_fix_yaw: false
+    use_trajectory_ending_pos: true
+    hover_percentage: 0.36
+    yaw_max_rate: 3.0
+    yaw_max_acceleration: 6.0
+
+    drag_compensation:
+      enable: true
+      horizontal_coefficient: 0.22
+      vertical_coefficient: 0.0
+      speed_coefficient: 0.025
+
+    mpc:
+      step_T: 0.01
+      Q_pos_xy: 2800.0
+      Q_pos_z: 1600.0
+      Q_velocity: 60.0
+      Q_attitude_rp: 145.0
+      Q_attitude_yaw: 40.0
+      R_thrust: 0.5
+      R_pitchroll: 3.6
+      R_yaw: 1.5
+      state_cost_exponential: 0.8
+      input_cost_exponential: 0.5
+      max_bodyrate_xy: 6.0
+      max_bodyrate_z: 4.0
+      min_thrust: 4.5
+      max_thrust: 42.0
+
+    odom_topic: "/model/super_uav/odometry"
+    poly_traj_topic: "/planning_cmd/poly_traj"
+    motor_topic: "/super_uav/command/motor_speed"

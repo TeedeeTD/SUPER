@@ -11,6 +11,7 @@ find_package(sensor_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(actuator_msgs REQUIRED)
+find_package(mavros_msgs REQUIRED)
 find_package(mars_quadrotor_msgs REQUIRED)
 find_package(pcl_conversions REQUIRED)
 find_package(tf2_ros REQUIRED)
@@ -78,6 +79,7 @@ ament_target_dependencies(ommpc_controller_node
   rclcpp
   nav_msgs
   actuator_msgs
+  mavros_msgs
   mars_quadrotor_msgs
 )
 

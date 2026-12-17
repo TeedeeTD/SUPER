@@ -184,20 +184,38 @@ GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=wi
 GZ_PARTITION=super_gui ros2 launch super_gz_sim super_gz_sim.launch.py world:=wires max_vel:=10 controller:=se3
 ```
 
-### 7. Chế độ vật cản động (`t_hit` temporal decay trong ROG-Map)
+### 7. Chạy qua PX4 SITL + MAVROS (`super_px4_sim.launch.py`, vòng trong IMU 250 Hz trên PX4)
+OMMPC (`output_mode:=px4_mavros`) đồng bộ tham số SUPER `280 mm` lên PX4, tự chuyển `OFFBOARD` + `ARM`, và gửi `(body_rate, thrust)` qua `/mavros/setpoint_raw/attitude` xuống vòng vận tốc góc 250 Hz của PX4 SITL (không cần sửa mã nguồn `src_code_PX4/PX4`):
+```bash
+cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+# Cách 1: Chạy trọn gói 1 lệnh (Gazebo + PX4 SITL + MAVROS + SUPER + OMMPC + RViz2)
+GZ_PARTITION=super_px4 ros2 launch super_gz_sim super_px4_sim.launch.py world:=default max_vel:=10
+GZ_PARTITION=super_px4 ros2 launch super_gz_sim super_px4_sim.launch.py world:=suite_a_medium_s1 max_vel:=10
+GZ_PARTITION=super_px4 ros2 launch super_gz_sim super_px4_sim.launch.py world:=default max_vel:=20
+
+# Cách 2: Tách terminal MAVROS giống src_precland_demo (giữ MAVROS chạy liên tục)
+# Terminal A: ros2 launch mavros px4.launch fcu_url:=udp://:14540@127.0.0.1:14580
+# Terminal B: GZ_PARTITION=super_px4 ros2 launch super_gz_sim super_px4_sim.launch.py world:=suite_a_medium_s1 max_vel:=10 launch_mavros:=false
+```
+*(Đợi `/mavros/state` báo `connected: true`, `armed: true`, `mode: OFFBOARD` và drone cất cánh lên `z = 1.5 m`, sau đó nhấn `G` trên RViz2 hoặc publish `/goal_pose` như bình thường.)*
+
+### 8. Chế độ vật cản động (`t_hit` temporal decay trong ROG-Map)
 - Khi gặp vật cản di động, bật cơ chế tự xóa voxel quá hạn $t_c - t_{hit} \ge t_d$:
 ```bash
 ros2 launch super_gz_sim super_gz_sim.launch.py world:=<TEN_WORLD> temporal_decay:=true decay_time:=2.0
 ```
 
-### 8. Chạy benchmark gốc không qua Gazebo (`perfect_drone_sim` + `marsim_render` CPU/OpenGL)
+### 9. Chạy benchmark gốc không qua Gazebo (`perfect_drone_sim` + `marsim_render` CPU/OpenGL)
 ```bash
 ros2 launch mission_planner benchmark_high_speed.launch.py
 ros2 launch mission_planner benchmark_dense.launch.py
 # Chạy headless (tắt RViz2): thêm rviz:=false
 ```
 
-### 9. Build lại khi sửa code C++
+### 10. Build lại khi sửa code C++
 ```bash
 cd /home/teedee/4_TEST_UAV_SIM_CONTROL/SUPER_ws
 source /opt/ros/humble/setup.bash

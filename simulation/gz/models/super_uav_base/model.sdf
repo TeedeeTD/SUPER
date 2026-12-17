@@ -183,7 +183,6 @@
       </sensor>
       <sensor name="imu_sensor" type="imu">
         <gz_frame_id>base_link</gz_frame_id>
-        <topic>/super_uav/imu</topic>
         <always_on>1</always_on>
         <update_rate>250</update_rate>
         <imu>
@@ -198,6 +197,11 @@
             <z><noise type="gaussian"><mean>0.0</mean><stddev>0.00686</stddev></noise></z>
           </linear_acceleration>
         </imu>
+      </sensor>
+      <sensor name="navsat_sensor" type="navsat">
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
       </sensor>
     </link>
 

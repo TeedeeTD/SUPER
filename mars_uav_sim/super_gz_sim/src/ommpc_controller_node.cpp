@@ -12,6 +12,12 @@
 
 #include "actuator_msgs/msg/actuators.hpp"
 #include "mars_quadrotor_msgs/msg/polynomial_trajectory.hpp"
+#include "mavros_msgs/msg/attitude_target.hpp"
+#include "mavros_msgs/msg/state.hpp"
+#include "mavros_msgs/srv/command_bool.hpp"
+#include "mavros_msgs/srv/param_set_v2.hpp"
+#include "mavros_msgs/srv/set_mode.hpp"
+#include "rcl_interfaces/msg/parameter_type.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 #include "ommpc_core/controller_core.hpp"
 #include "rclcpp/rclcpp.hpp"
@@ -114,6 +120,17 @@ public:
         this->declare_parameter<std::string>("poly_traj_topic", "/planning_cmd/poly_traj");
     motor_topic_ =
         this->declare_parameter<std::string>("motor_topic", "/super_uav/command/motor_speed");
+    output_mode_ = this->declare_parameter<std::string>("output_mode", "gz_motor");
+    px4_ec_min_ = this->declare_parameter<double>("px4_ec_min", 150.0);
+    px4_ec_max_ = this->declare_parameter<double>("px4_ec_max", 1660.0);
+    auto_arm_offboard_ = this->declare_parameter<bool>("auto_arm_offboard", true);
+    sync_px4_params_ = this->declare_parameter<bool>("sync_px4_params", true);
+    px4_rp_p_ = this->declare_parameter<double>("px4_rate_pid.roll_pitch_p", 0.105);
+    px4_rp_i_ = this->declare_parameter<double>("px4_rate_pid.roll_pitch_i", 0.14);
+    px4_rp_d_ = this->declare_parameter<double>("px4_rate_pid.roll_pitch_d", 0.0020);
+    px4_yaw_p_ = this->declare_parameter<double>("px4_rate_pid.yaw_p", 0.16);
+    px4_yaw_i_ = this->declare_parameter<double>("px4_rate_pid.yaw_i", 0.09);
+    px4_yaw_d_ = this->declare_parameter<double>("px4_rate_pid.yaw_d", 0.0);
 
     const auto sub_qos = rclcpp::QoS(rclcpp::KeepLast(10)).best_effort().durability_volatile();
     const auto motor_qos = rclcpp::QoS(rclcpp::KeepLast(1)).reliable().durability_volatile();
@@ -126,7 +143,19 @@ public:
         poly_traj_topic_, sub_qos,
         std::bind(&OmmpcControllerNode::polyTrajCallback, this, std::placeholders::_1));
 
-    motor_pub_ = this->create_publisher<actuator_msgs::msg::Actuators>(motor_topic_, motor_qos);
+    if (output_mode_ == "px4_mavros") {
+      const auto state_qos = rclcpp::QoS(rclcpp::KeepLast(1)).reliable().transient_local();
+      mavros_state_sub_ = this->create_subscription<mavros_msgs::msg::State>(
+          "/mavros/state", state_qos,
+          std::bind(&OmmpcControllerNode::mavrosStateCallback, this, std::placeholders::_1));
+      att_target_pub_ = this->create_publisher<mavros_msgs::msg::AttitudeTarget>(
+          "/mavros/setpoint_raw/attitude", rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+      set_mode_client_ = this->create_client<mavros_msgs::srv::SetMode>("/mavros/set_mode");
+      arm_client_ = this->create_client<mavros_msgs::srv::CommandBool>("/mavros/cmd/arming");
+      param_set_client_ = this->create_client<mavros_msgs::srv::ParamSetV2>("/mavros/param/set");
+    } else {
+      motor_pub_ = this->create_publisher<actuator_msgs::msg::Actuators>(motor_topic_, motor_qos);
+    }
 
     const auto period = std::chrono::duration<double>(1.0 / std::max(control_rate_hz_, 20.0));
     control_timer_ = rclcpp::create_timer(
@@ -138,8 +167,8 @@ public:
         });
 
     RCLCPP_INFO(this->get_logger(),
-                "OMMPC controller started (mass=%.2f kg, mpc_rate=%.0f Hz, ctrl_rate=%.0f Hz, max_tilt=%.1f deg)",
-                mass_, mpc_rate_hz_, control_rate_hz_, max_tilt_deg_);
+                "OMMPC controller started (mode=%s, mass=%.2f kg, mpc_rate=%.0f Hz, max_tilt=%.1f deg)",
+                output_mode_.c_str(), mass_, mpc_rate_hz_, max_tilt_deg_);
   }
 
 private:
@@ -175,11 +204,126 @@ private:
       last_ctrl_time_ = now;
       last_mpc_time_ = now;
       last_hb_time_ = now;
+      last_px4_req_time_ = now;
       RCLCPP_INFO(this->get_logger(),
                   "First odometry received at (%.2f, %.2f, %.2f), taking off to %.2f m",
                   pos_w_.x(), pos_w_.y(), pos_w_.z(), hover_height_);
     }
     controlLoop();
+  }
+
+  void mavrosStateCallback(const mavros_msgs::msg::State::SharedPtr msg) {
+    const bool was_conn = mavros_connected_;
+    mavros_connected_ = msg->connected;
+    mavros_armed_ = msg->armed;
+    mavros_mode_ = msg->mode;
+    if (mavros_connected_ && !was_conn) {
+      RCLCPP_INFO(this->get_logger(), "MAVROS connected to PX4 (mode=%s, armed=%s)",
+                  mavros_mode_.c_str(), mavros_armed_ ? "true" : "false");
+    }
+  }
+
+  void sendPx4ParamReal(const std::string &id, double val) {
+    auto req = std::make_shared<mavros_msgs::srv::ParamSetV2::Request>();
+    req->force_set = true;
+    req->param_id = id;
+    req->value.type = rcl_interfaces::msg::ParameterType::PARAMETER_DOUBLE;
+    req->value.double_value = val;
+    param_set_client_->async_send_request(req);
+  }
+
+  void sendPx4ParamInt(const std::string &id, int64_t val) {
+    auto req = std::make_shared<mavros_msgs::srv::ParamSetV2::Request>();
+    req->force_set = true;
+    req->param_id = id;
+    req->value.type = rcl_interfaces::msg::ParameterType::PARAMETER_INTEGER;
+    req->value.integer_value = val;
+    param_set_client_->async_send_request(req);
+  }
+
+  void syncPx4SuperParams() {
+    if (!param_set_client_ || !param_set_client_->service_is_ready()) {
+      return;
+    }
+    for (int i = 1; i <= 4; ++i) {
+      sendPx4ParamInt("SIM_GZ_EC_MIN" + std::to_string(i), static_cast<int64_t>(px4_ec_min_));
+      sendPx4ParamInt("SIM_GZ_EC_MAX" + std::to_string(i), static_cast<int64_t>(px4_ec_max_));
+    }
+    sendPx4ParamReal("CA_ROTOR0_PX", arm_xy_);
+    sendPx4ParamReal("CA_ROTOR0_PY", arm_xy_);
+    sendPx4ParamReal("CA_ROTOR0_KM", moment_constant_);
+    sendPx4ParamReal("CA_ROTOR1_PX", -arm_xy_);
+    sendPx4ParamReal("CA_ROTOR1_PY", -arm_xy_);
+    sendPx4ParamReal("CA_ROTOR1_KM", moment_constant_);
+    sendPx4ParamReal("CA_ROTOR2_PX", arm_xy_);
+    sendPx4ParamReal("CA_ROTOR2_PY", -arm_xy_);
+    sendPx4ParamReal("CA_ROTOR2_KM", -moment_constant_);
+    sendPx4ParamReal("CA_ROTOR3_PX", -arm_xy_);
+    sendPx4ParamReal("CA_ROTOR3_PY", arm_xy_);
+    sendPx4ParamReal("CA_ROTOR3_KM", -moment_constant_);
+    sendPx4ParamReal("MPC_THR_HOVER", 0.36);
+    sendPx4ParamReal("MC_ROLLRATE_P", px4_rp_p_);
+    sendPx4ParamReal("MC_ROLLRATE_I", px4_rp_i_);
+    sendPx4ParamReal("MC_ROLLRATE_D", px4_rp_d_);
+    sendPx4ParamReal("MC_PITCHRATE_P", px4_rp_p_);
+    sendPx4ParamReal("MC_PITCHRATE_I", px4_rp_i_);
+    sendPx4ParamReal("MC_PITCHRATE_D", px4_rp_d_);
+    sendPx4ParamReal("MC_YAWRATE_P", px4_yaw_p_);
+    sendPx4ParamReal("MC_YAWRATE_I", px4_yaw_i_);
+    sendPx4ParamReal("MC_YAWRATE_D", px4_yaw_d_);
+    sendPx4ParamReal("MC_ROLLRATE_MAX", 360.0);
+    sendPx4ParamReal("MC_PITCHRATE_MAX", 360.0);
+    sendPx4ParamReal("MC_YAWRATE_MAX", 230.0);
+    sendPx4ParamInt("COM_RCL_EXCEPT", 4);
+    sendPx4ParamInt("COM_RC_IN_MODE", 4);
+    sendPx4ParamInt("NAV_DLL_ACT", 0);
+    px4_params_sent_ = true;
+    RCLCPP_INFO(this->get_logger(),
+                "Synced SUPER 280mm params to PX4 (EC_MAX=%.0f, arm=%.3f m, RP_PID=[%.3f,%.3f,%.4f], YAW_PID=[%.3f,%.3f,%.4f])",
+                px4_ec_max_, arm_xy_, px4_rp_p_, px4_rp_i_, px4_rp_d_, px4_yaw_p_, px4_yaw_i_, px4_yaw_d_);
+  }
+
+  void handlePx4OffboardBootstrap(const rclcpp::Time &now) {
+    hold_pos_ = pos_w_;
+    des_z_ramp_ = pos_w_.z();
+    hold_yaw_ = extractYaw(rot_wb_);
+
+    mavros_msgs::msg::AttitudeTarget att_msg;
+    att_msg.header.stamp = now;
+    att_msg.type_mask = mavros_msgs::msg::AttitudeTarget::IGNORE_ATTITUDE;
+    att_msg.body_rate.x = 0.0;
+    att_msg.body_rate.y = 0.0;
+    att_msg.body_rate.z = 0.0;
+    att_msg.thrust = 0.20f;
+    att_target_pub_->publish(att_msg);
+    ++px4_setpoint_count_;
+
+    if (!mavros_connected_) {
+      return;
+    }
+    if (sync_px4_params_ && !px4_params_sent_) {
+      syncPx4SuperParams();
+      last_px4_req_time_ = now;
+      return;
+    }
+    if (!auto_arm_offboard_ || px4_setpoint_count_ < 80) {
+      return;
+    }
+    if ((now - last_px4_req_time_).seconds() < 1.5) {
+      return;
+    }
+    last_px4_req_time_ = now;
+    if (mavros_mode_ != "OFFBOARD" && set_mode_client_->service_is_ready()) {
+      auto req = std::make_shared<mavros_msgs::srv::SetMode::Request>();
+      req->custom_mode = "OFFBOARD";
+      set_mode_client_->async_send_request(req);
+      RCLCPP_INFO(this->get_logger(), "Requesting PX4 OFFBOARD mode via MAVROS...");
+    } else if (!mavros_armed_ && arm_client_->service_is_ready()) {
+      auto req = std::make_shared<mavros_msgs::srv::CommandBool::Request>();
+      req->value = true;
+      arm_client_->async_send_request(req);
+      RCLCPP_INFO(this->get_logger(), "Requesting PX4 ARM via MAVROS...");
+    }
   }
 
   void polyTrajCallback(const PolynomialTrajectoryMsg::SharedPtr msg) {
@@ -315,6 +459,11 @@ private:
     }
 
     const rclcpp::Time now = this->get_clock()->now();
+    if (output_mode_ == "px4_mavros" && (!mavros_armed_ || mavros_mode_ != "OFFBOARD")) {
+      last_ctrl_time_ = now;
+      handlePx4OffboardBootstrap(now);
+      return;
+    }
     double dt = (now - last_ctrl_time_).seconds();
     last_ctrl_time_ = now;
     if (dt <= 0.0 || dt > 0.1) {
@@ -407,6 +556,21 @@ private:
     const double thrust =
         std::clamp(mass_ * cmd_a_t_, 0.20 * mass_ * gravity_, max_total_thrust);
 
+    if (output_mode_ == "px4_mavros") {
+      const double w_des = std::sqrt((0.25 * thrust) / motor_constant_);
+      const double ec_span = std::max(px4_ec_max_ - px4_ec_min_, 1.0);
+      const double thr_norm = std::clamp((w_des - px4_ec_min_) / ec_span, 0.05, 0.95);
+      mavros_msgs::msg::AttitudeTarget att_msg;
+      att_msg.header.stamp = now;
+      att_msg.type_mask = mavros_msgs::msg::AttitudeTarget::IGNORE_ATTITUDE;
+      att_msg.body_rate.x = omega_cmd(0);
+      att_msg.body_rate.y = omega_cmd(1);
+      att_msg.body_rate.z = omega_cmd(2);
+      att_msg.thrust = static_cast<float>(thr_norm);
+      att_target_pub_->publish(att_msg);
+      return;
+    }
+
     const Eigen::Vector3d body_acc_ang = k_omega_.cwiseProduct(omega_cmd - omega_b_);
     const Eigen::Vector3d torque = inertia_ * body_acc_ang + omega_b_.cross(inertia_ * omega_b_);
 
@@ -456,6 +620,22 @@ private:
   std::string odom_topic_;
   std::string poly_traj_topic_;
   std::string motor_topic_;
+  std::string output_mode_{"gz_motor"};
+  double px4_ec_min_{150.0};
+  double px4_ec_max_{1660.0};
+  double px4_rp_p_{0.105};
+  double px4_rp_i_{0.14};
+  double px4_rp_d_{0.0020};
+  double px4_yaw_p_{0.16};
+  double px4_yaw_i_{0.09};
+  double px4_yaw_d_{0.0};
+  bool auto_arm_offboard_{true};
+  bool sync_px4_params_{true};
+  bool mavros_connected_{false};
+  bool mavros_armed_{false};
+  bool px4_params_sent_{false};
+  std::string mavros_mode_;
+  int px4_setpoint_count_{0};
 
   bool has_odom_{false};
   bool has_poly_traj_{false};
@@ -485,10 +665,16 @@ private:
   rclcpp::Time last_mpc_time_;
   rclcpp::Time last_hb_time_;
   rclcpp::Time last_odom_time_;
+  rclcpp::Time last_px4_req_time_;
 
   rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
   rclcpp::Subscription<PolynomialTrajectoryMsg>::SharedPtr poly_traj_sub_;
+  rclcpp::Subscription<mavros_msgs::msg::State>::SharedPtr mavros_state_sub_;
   rclcpp::Publisher<actuator_msgs::msg::Actuators>::SharedPtr motor_pub_;
+  rclcpp::Publisher<mavros_msgs::msg::AttitudeTarget>::SharedPtr att_target_pub_;
+  rclcpp::Client<mavros_msgs::srv::SetMode>::SharedPtr set_mode_client_;
+  rclcpp::Client<mavros_msgs::srv::CommandBool>::SharedPtr arm_client_;
+  rclcpp::Client<mavros_msgs::srv::ParamSetV2>::SharedPtr param_set_client_;
   rclcpp::TimerBase::SharedPtr control_timer_;
 };
 
